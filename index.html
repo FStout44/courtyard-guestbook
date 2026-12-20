@@ -193,7 +193,7 @@ button:focus-visible{outline:2px solid var(--glass);outline-offset:2px}
 "pets":"Booking the whole property? Up to 2 dogs are welcome at $150 each. Booking one home? Pets are by approval only, so message us first.",
 "host_names":"Forrest & Marjorie",
 "trash_loc":"in the gravel parking lot, along the right-hand fence",
-"parking":"Please park only in the gravel lot, never on the grass or on Cambridge Blvd. Booked the whole property? All 7 spaces are yours. Otherwise, the Bungalow has 4 spaces along the front fence (pull up, then back in), the Loft has 2 and the Suite has 1 along the back fence (pull straight in). Tap your home's map below to see exactly where to park.",
+"parking":"Please park only in the gravel lot, never on the grass or on the street. Booked the whole property? All 7 spaces are yours. Otherwise, the Bungalow has 4 spaces along the front fence (pull up, then back in), the Loft has 2 and the Suite has 1 along the back fence (pull straight in). Tap your home's map below to see exactly where to park.",
 "host_bio":"Hey, we’re Forrest and Marjorie! We’re Central Florida locals who love to travel, and our favorite trips have always been the ones where the place we stayed felt like part of the adventure.\n\nThat’s what we wanted this place to be: an easy home base after a full day out, with room to slow down by the fire pit or sink a few putts under the lights. We hope The Courtyard feels like your own little getaway, and we can’t wait to share our favorite local spots with you.",
 "bio_bungalow":"Our 1920s craftsman bungalow is the heart of The Courtyard. It has three bedrooms, a classic brick fireplace, a bright front sunroom for slow mornings, and a full kitchen with a gas range and plenty of counter space. There’s room for the whole crew, with the shared courtyard just out back.",
 "bio_suite":"Tucked behind the bungalow, The Suite is a quiet, private retreat with its own entrance. It has a modern kitchenette with a full-size fridge, cool and quiet mini-split A/C, and a walk-in glass shower. Perfect for couples or a work trip.",
@@ -404,7 +404,7 @@ var WAVES='<svg class="waves" viewBox="0 0 1200 70" preserveAspectRatio="none" a
 
 function heroBlock(){
   var ph=F().photos.hero;
-  var h='<header class="hero">'+SUNPALM+'<div class="wrap">'+viewSwitch()+'<div class="top"><div><div class="eyebrow">Guestbook · Winter Park, Florida</div><h1>Welcome to <em>The Courtyard</em></h1><div class="addr">352 Cambridge Blvd · Winter Park, FL 32789</div></div><div class="hand">Beach-house vibes, Winter Park address.</div></div></div>';
+  var h='<header class="hero">'+SUNPALM+'<div class="wrap">'+viewSwitch()+'<div class="top"><div><div class="eyebrow">Guestbook · Winter Park, Florida</div><h1>Welcome to <em>The Courtyard</em></h1><div class="addr">Winter Park, FL</div></div><div class="hand">Beach-house vibes, Winter Park address.</div></div></div>';
   h+='<div class="reel"><div class="track" id="track" tabindex="0" aria-label="Photos of The Courtyard">';
   ph.forEach(function(p,i){h+='<figure class="slide"><img src="'+esc(url(p))+'" alt="'+esc(p.c||'The Courtyard')+'"'+(i>1?' loading="lazy"':'')+'>'+(p.c?'<figcaption>'+esc(p.c)+'</figcaption>':'')+rmBtn('hero',i)+'</figure>'});
   if(editing) h+='<button class="add-slide" data-act="add" data-grp="hero">'+(uploading?'Uploading…':'+ Add listing photos')+'</button>';
