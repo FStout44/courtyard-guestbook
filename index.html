@@ -428,7 +428,7 @@ function card(c){
 }
 
 function unitBlock(u,i){
-  var mine=(HOME===u.id||HOME==='whole'), ph=F().photos[u.id], h='<div class="unit'+(i%2?' flip':'')+(HOME===u.id?' mine':'')+'" id="unit-'+u.id+'"><div class="u-photos">';
+  ph=F().photos[u.id], h='<div class="unit'+(i%2?' flip':'')+(HOME===u.id?' mine':'')+'" id="unit-'+u.id+'"><div class="u-photos">';
   h+='<div class="main">'+(ph[0]?'<img src="'+esc(url(ph[0]))+'" alt="'+esc(u.name)+'" loading="lazy">'+rmBtn(u.id,0):'')+'</div>';
   if(ph.length>1){h+='<div class="thumbs">';ph.slice(1,4).forEach(function(p,j){h+='<div><img src="'+esc(url(p))+'" alt="'+esc(u.name)+' photo" loading="lazy">'+rmBtn(u.id,j+1)+'</div>'});h+='</div>'}
   h+=addBtn(u.id,ph.length?'Add photo (first one is the cover)':'Add photo');
@@ -504,19 +504,19 @@ function reelBlock(){
 }
 
 var HOMES={
- whole:{label:'Whole Property',park:'All 7 spaces in the gravel lot are yours.',map:'Whole Property',sleeps:'Up to 20 guests across all three homes',unit:null},
+ courtyard:{label:'The Courtyard',park:'All 7 spaces in the gravel lot are yours.',map:'Whole Property',sleeps:'Up to 20 guests across all three homes',unit:null},
  bungalow:{label:'The Bungalow',park:'Your 4 spaces are along the front fence. Pull up, then back in.',map:'The Bungalow',sleeps:'Sleeps 10',unit:'bungalow'},
  loft:{label:'The Loft',park:'Your 2 spaces are along the back fence. Pull straight in.',map:'The Loft',sleeps:'Sleeps 6',unit:'loft'},
  suite:{label:'The Suite',park:'Your space is along the back fence. Pull straight in.',map:'The Suite',sleeps:'Sleeps 4',unit:'suite'}
 };
 var HOME=null;
 function initHome(){
-  try{var q=new URLSearchParams(location.search).get('home');if(q&&HOMES[q]){HOME=q;localStorage.setItem('gb-home',q);try{history.replaceState(null,'','/'+location.hash)}catch(e){}return}}catch(e){}
-  try{var s=localStorage.getItem('gb-home');if(s&&HOMES[s])HOME=s}catch(e){}
+  try{var q=new URLSearchParams(location.search).get('home');if(q==='whole')q='courtyard';if(q&&HOMES[q]){HOME=q;localStorage.setItem('gb-home',q);try{history.replaceState(null,'','/'+location.hash)}catch(e){}return}}catch(e){}
+  try{var s=localStorage.getItem('gb-home');if(s==='whole')s='courtyard';if(s&&HOMES[s])HOME=s}catch(e){}
 }
 function arriveBlock(){
   var h='<section id="arrive"><div class="wrap"><div class="eyebrow">Arriving now</div><h2 style="font-size:clamp(1.9rem,4.5vw,2.6rem);margin-top:.35rem">Where are you staying?</h2><div class="stay" role="group" aria-label="Choose your home">';
-  ['bungalow','loft','suite','whole'].forEach(function(k){h+='<button data-home="'+k+'" aria-pressed="'+(HOME===k)+'">'+HOMES[k].label+'</button>'});
+  ['courtyard','bungalow','loft','suite'].forEach(function(k){h+='<button data-home="'+k+'" aria-pressed="'+(HOME===k)+'">'+HOMES[k].label+'</button>'});
   h+='</div>';
   var H=HOMES[HOME], f=F().fields;
   if(!H){return h+'<div class="arrive"><p class="pick">Tap your home above and we’ll show you exactly where to park and what to expect when you pull in.</p></div></div></section>'}
