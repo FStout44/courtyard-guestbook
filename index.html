@@ -219,7 +219,7 @@ button:focus-visible{outline:2px solid var(--glass);outline-offset:2px}
 .faq .qt{flex:1}
 .faq summary::after{content:"+";color:var(--coral);font-family:var(--f-body);font-size:1.5rem;line-height:1}
 .faq details[open] summary::after{content:"–"}
-.faq details p{margin:.7rem 0 .2rem 3.3rem}
+.faq details p{margin:.7rem 0 .2rem 3.3rem}.faq details p ul{margin:.5rem 0 0;padding-left:1.1rem;display:flex;flex-direction:column;gap:.3rem}
 @media (max-width:760px){.faq-wrap{grid-template-columns:minmax(0,1fr)}.faq details p{margin-left:0}}
 :root[data-view="phone"] .faq-wrap{grid-template-columns:minmax(0,1fr)}
 :root[data-view="phone"] .faq details p{margin-left:0}
@@ -449,7 +449,7 @@ function hostsBlock(){
 
 function howtoBlock(){
   var f=F().fields, Q=[
-   ['key','Get into my home?','Easy. Each home has its own private door with a keypad lock, and we’ll send your code in your Airbnb messages on arrival day. Punch it in and you’re home.'],
+   ['key','Get into my home?','Each home has its own private door with a keypad lock, and we’ll send your code in your Airbnb messages on arrival day.<ul><li>Enter your code, then press the <b>checkmark</b>.</li><li><b>Wait for the chime</b> before you open the door. Opening too early can jam the lock.</li><li>To lock it when you leave, just <b>press and hold the checkmark</b>.</li></ul>'],
    ['phone','Get on the Wi-Fi?','Your network name and password are waiting in your arrival message, so you can get connected the minute you walk in.'],
    ['fire','Light the fire pit?','Grab some firewood on your way in (it’s a wood-burning pit) and we’ve got the s’mores sticks covered. Just keep an eye on the flames, and once the fire is completely out and cool, slide the cover back on.'],
    ['shell','Do laundry?','The Bungalow has its own washer and dryer. The Loft and the Suite share a laundry room, so be kind and move your load along when it’s done.'],
@@ -524,7 +524,7 @@ function arriveBlock(){
   h+='<div class="arrive"><div><h3>Welcome to '+esc(H.label)+'</h3><ol class="steps">';
   h+='<li><span class="n">1</span><div><b>Check-in is after '+esc(f.checkin||'4:00 PM')+'</b>Check-out is by '+esc(f.checkout||'10:00 AM')+'.</div></li>';
   h+='<li><span class="n">2</span><div><b>Park in the gravel lot</b>'+esc(H.park)+' Please keep off the grass and the street.</div></li>';
-  h+='<li><span class="n">3</span><div><b>'+(H.unit?'Find your door':'Find your doors')+'</b>'+(H.unit?'Your home has its own private door with a keypad lock.':'Each home has its own private door with a keypad lock.')+' Your code arrives in your Airbnb messages on arrival day.</div></li>';
+  h+='<li><span class="n">3</span><div><b>'+(H.unit?'Find your door':'Find your doors')+'</b>'+(H.unit?'Your home has its own private door with a keypad lock.':'Each home has its own private door with a keypad lock.')+' Your code arrives in your Airbnb messages on arrival day. Enter it, press the checkmark and <b style="display:inline">wait for the chime</b> before opening. To lock up, press and hold the checkmark.</div></li>';
   h+='<li><span class="n">4</span><div><b>Get settled</b>The Wi-Fi network and password are in your arrival message. '+esc(H.sleeps)+'.'+(H.unit?' <a href="#unit-'+H.unit+'">More about your home</a>':' <a href="#homes">More about the homes</a>')+'</div></li>';
   h+='</ol></div>';
   if(m) h+='<a class="map" href="'+esc(url(m))+'" target="_blank" rel="noopener"><img src="'+esc(url(m))+'" alt="'+esc(H.label)+' parking map"><span>Your parking map. Tap to open it full size.</span></a>';
