@@ -219,10 +219,10 @@ button:focus-visible{outline:2px solid var(--glass);outline-offset:2px}
 .faq .qt{flex:1}
 .faq summary::after{content:"+";color:var(--coral);font-family:var(--f-body);font-size:1.5rem;line-height:1}
 .faq details[open] summary::after{content:"–"}
-.faq details p{margin:.7rem 0 .2rem 3.3rem}.faq details p ul{margin:.5rem 0 0;padding-left:1.1rem;display:flex;flex-direction:column;gap:.3rem}
-@media (max-width:760px){.faq-wrap{grid-template-columns:minmax(0,1fr)}.faq details p{margin-left:0}}
+.faq details .ans{margin:.7rem 0 .2rem 3.3rem}.faq details .ans ul{margin:.5rem 0 0;padding-left:1.1rem;display:flex;flex-direction:column;gap:.3rem}
+@media (max-width:760px){.faq-wrap{grid-template-columns:minmax(0,1fr)}.faq details .ans{margin-left:0}}
 :root[data-view="phone"] .faq-wrap{grid-template-columns:minmax(0,1fr)}
-:root[data-view="phone"] .faq details p{margin-left:0}
+:root[data-view="phone"] .faq details .ans{margin-left:0}
 .season{align-self:flex-start;font-size:.8rem;font-weight:700;color:var(--coral)}
 @media (max-width:760px){.arrive{grid-template-columns:minmax(0,1fr)}}
 :root[data-view="phone"] .arrive{grid-template-columns:minmax(0,1fr);padding:1.1rem}
@@ -459,7 +459,7 @@ function howtoBlock(){
    ['wave','Check out?','Check-out is by '+esc(f.checkout||'10:00 AM')+'. Toss any trash, gather your used towels, turn off the lights and lock up. That’s it, we’ll take care of the rest. <a href="#checkout">See the full list</a>']
   ];
   var h='<section id="howto"><div class="wrap"><div class="faq-wrap"><div class="faq-head"><div class="eyebrow">We’ve got you</div><h2>How do I…</h2><p>Little questions come up on every trip. Here are the ones we hear most. Tap one to open it, and if you don’t see yours, just message us. We’re always happy to help.</p><div class="faq-sig">— Forrest &amp; Marjorie</div></div><div class="faq">';
-  Q.forEach(function(q,i){h+='<details'+(i===0?' open':'')+'><summary><span class="qi">'+(IC[q[0]]||'')+'</span><span class="qt">'+esc(q[1])+'</span></summary><p>'+q[2]+'</p></details>'});
+  Q.forEach(function(q,i){h+='<details'+(i===0?' open':'')+'><summary><span class="qi">'+(IC[q[0]]||'')+'</span><span class="qt">'+esc(q[1])+'</span></summary><div class="ans">'+q[2]+'</div></details>'});
   return h+'</div></div></div></section>';
 }
 function parkingBlock(){
