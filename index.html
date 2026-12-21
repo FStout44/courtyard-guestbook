@@ -2,6 +2,14 @@
 <title>The Courtyard Guestbook</title>
 <meta name="description" content="Guestbook for The Courtyard, three homes and a shared courtyard in Winter Park, Florida.">
 <meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Courtyard Guestbook">
+<meta property="og:description" content="Everything you need for your stay at The Courtyard in Winter Park, Florida.">
+<meta property="og:image" content="https://thecourtyardwinterpark.com/images/og-share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://thecourtyardwinterpark.com/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%23F6A97F'/%3E%3C/svg%3E">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Karla:wght@400;500;700&family=Caveat:wght@500;700&display=swap">
 </head><body>
@@ -15,14 +23,6 @@
   --f-body:"Karla",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-hand:"Caveat","Bradley Hand","Segoe Print",cursive;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0C2127; --band:#132F37; --surface:#14343D; --ink:#E7F2F0; --muted:#9DB8BD;
-  --ocean:#8ED4CB; --glass:#5FB3AA; --coral:#F29A7F; --line:#24474F; --blank:#3A2E2A;
-  --sky1:#123843; --sky2:#3B3240; --wave1:#1E5A60; --wave2:#2A7D7E; --wave3:#0A1B20; --sun:#E9866A; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0C2127; --band:#132F37; --surface:#14343D; --ink:#E7F2F0; --muted:#9DB8BD;
-  --ocean:#8ED4CB; --glass:#5FB3AA; --coral:#F29A7F; --line:#24474F; --blank:#3A2E2A;
-  --sky1:#123843; --sky2:#3B3240; --wave1:#1E5A60; --wave2:#2A7D7E; --wave3:#0A1B20; --sun:#E9866A; color-scheme:dark}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.6}
 *{box-sizing:border-box}
 a{color:var(--ocean)}
@@ -171,6 +171,51 @@ button:focus-visible{outline:2px solid var(--glass);outline-offset:2px}
 :root[data-view="phone"] .pk-main{border-radius:14px}
 :root[data-view="phone"] .bar .wrap{justify-content:center}
 @media (max-width:520px){section{padding-block:2.4rem}.hero .top{padding-block:2rem 1rem}.slide{width:90%}}
+
+/* full-bleed photo hero */
+.cover{position:relative;min-height:clamp(440px,74vh,760px);display:flex;align-items:flex-end;overflow:hidden;background:#16333B}
+.cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,30,36,.05) 30%,rgba(10,30,36,.72))}
+.cover .wrap{position:relative;z-index:1;padding-block:0 2.6rem;width:100%;color:#fff}
+.cover .eyebrow{color:#CDEFF0}
+.cover h1{font-size:clamp(2.6rem,8vw,5rem);margin-top:.35rem;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.cover h1 em{font-style:italic;color:#F6B79A}
+.cover .hand{font-family:var(--f-hand);font-size:1.8rem;color:#FBE6D2;margin-top:.4rem}
+.hero.reelband{padding-top:1.6rem}
+.reel-title{font-family:var(--f-display);font-size:clamp(1.6rem,4vw,2.2rem);margin:0 0 1rem}
+/* where are you staying + arriving now */
+#arrive{background:var(--bg);padding-block:2.4rem 2.8rem}
+.stay{display:flex;flex-wrap:wrap;gap:.45rem;margin:.9rem 0 1.4rem}
+.stay button{font:inherit;font-weight:700;font-size:.95rem;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:.5rem 1.05rem;cursor:pointer}
+.stay button[aria-pressed="true"]{background:var(--ocean);border-color:var(--ocean);color:#fff}
+.arrive{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.2rem;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.4rem;box-shadow:0 8px 24px rgba(10,40,50,.08)}
+.arrive h3{font-size:1.6rem;margin-bottom:.6rem}
+.arrive .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.85rem}
+.arrive .steps li{display:grid;grid-template-columns:30px 1fr;gap:.7rem;align-items:start}
+.arrive .steps .n{width:30px;height:30px;border-radius:50%;background:var(--coral);color:#fff;font-weight:700;display:grid;place-items:center;font-size:.9rem}
+.arrive .steps b{display:block}
+.arrive .map{display:block;align-self:start;border-radius:14px;overflow:hidden;text-decoration:none}
+.arrive .map img{width:100%;display:block;aspect-ratio:3/2;object-fit:cover}
+.arrive .map img{border-radius:14px}.arrive .map span{display:block;padding:.5rem .2rem 0;font-size:.85rem;color:var(--muted)}
+.arrive .pick{grid-column:1/-1;color:var(--muted);margin:0}
+.yours{align-self:flex-start;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--coral);color:#fff;border-radius:999px;padding:.2rem .7rem}
+.unit.mine .u-body .kvbox{border-color:var(--coral);box-shadow:0 0 0 2px color-mix(in srgb,var(--coral) 35%,transparent)}
+/* maps buttons */
+.mapbtn{align-self:flex-start;display:inline-flex;align-items:center;gap:.35rem;font-size:.85rem;font-weight:700;text-decoration:none;color:var(--ocean);border:1.5px solid color-mix(in srgb,var(--ocean) 35%,transparent);border-radius:999px;padding:.25rem .8rem;margin-top:.15rem}
+.mapbtn:hover{background:color-mix(in srgb,var(--glass) 18%,transparent)}
+/* how do i */
+.faq{display:flex;flex-direction:column;gap:.6rem;max-width:760px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.95rem 1.15rem}
+.faq summary{cursor:pointer;font-weight:700;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--coral);font-size:1.3rem;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p,.faq details ul{margin:.6rem 0 0}
+.faq details ul{padding-left:1.1rem}
+.season{align-self:flex-start;font-size:.8rem;font-weight:700;color:var(--coral)}
+@media (max-width:760px){.arrive{grid-template-columns:minmax(0,1fr)}}
+:root[data-view="phone"] .arrive{grid-template-columns:minmax(0,1fr);padding:1.1rem}
+:root[data-view="phone"] .cover{min-height:clamp(380px,62vh,560px)}
 </style>
 <div id="app"></div>
 <script type="application/json" id="gb-state">{"fields":{"pola1":"Newlyweds","pola2":"Stockholm","pola3":"Cancun","pola4":"Iceland","quiet":"10:00 PM – 8:00 AM",
@@ -266,6 +311,7 @@ var SECTIONS=[
    {k:'cy-table',icon:'shell',title:'Dining & games',p:['{{games|Communal table, string lights, lawn or board games, speaker|long}}']},
    {k:'cy-supplies',icon:'bag',title:'Laundry & supplies',p:['{{laundry|Washer/dryer, extra towels and linens, cleaning supplies, first-aid kit|long}}']}
   ]},
+ {id:'howto',nav:'How Do I',custom:'howto'},
  {id:'contacts',nav:'Contacts',eyebrow:'Save these',title:'Who to call',
   intro:'Message us anytime in the Airbnb app. If something isn’t right, tell us right away so we can fix it while you’re still here.',
   cards:[
@@ -306,6 +352,14 @@ var SECTIONS=[
    {k:'d-village',icon:'bag',title:'Winter Park Village',meta:'N Orlando Ave',p:['Open-air shopping, restaurants and a movie theater. Easy for a rainy afternoon.']},
    {k:'d-golf',icon:'flag',title:'Golf nearby',meta:'Winter Park 9 & Dubsdread',p:['Play the walkable, historic Winter Park 9-hole course near Park Ave, or a full 18 at Dubsdread in College Park, followed by lunch at the Tap Room.']}
   ]},
+ {id:'events',nav:'Events',eyebrow:'Through the year',title:'Local events worth planning around',sandy:true,
+  intro:'Winter Park throws a great party. These happen every year, but dates shift a little, so check before you go.',
+  cards:[
+   {k:'ev-bach',icon:'shell',title:'Bach Festival',season:'February into early March',meta:'Knowles Memorial Chapel, Rollins College',p:['Weeks of choral concerts, recitals and chamber music on the Rollins campus, from one of the country’s longest-running Bach festivals.']},
+   {k:'ev-spring',icon:'sun',title:'Winter Park Sidewalk Art Festival',season:'Third weekend in March',meta:'Central Park & Park Ave',p:['Artists from all over set up along Park Avenue and through Central Park for three days. Free to walk, and the whole town comes out.']},
+   {k:'ev-fall',icon:'palm',title:'Winter Park Autumn Art Festival',season:'Second weekend in October',meta:'Central Park & Park Ave',p:['A free weekend art show in Central Park featuring Florida artists. A perfect excuse to make a day of Park Ave.']},
+   {k:'ev-holiday',icon:'fire',title:'Holidays in Central Park',season:'Early December',meta:'Central Park & Park Ave',p:['The city kicks off the season with a tree lighting in Central Park, and the Chamber hosts the Ye Olde Hometown Christmas Parade. The Morse Museum’s free Christmas in the Park evening is a local favorite.']}
+  ]},
  {id:'daytrips',nav:'Day Trips',eyebrow:'Worth the drive',title:'Theme parks, I-Drive & the beach',
   intro:'You’re right in the middle of it all. Distances are approximate. Traffic can be heavy, so leave early on weekends and holidays.',
   cards:[
@@ -337,6 +391,12 @@ var SECTIONS=[
   ]}
 ];
 
+var MAPQ={'e-hill':'Hillstone, 215 S Orlando Ave, Winter Park, FL','e-dubs':'The Tap Room at Dubsdread, 549 W Par St, Orlando, FL','e-briar':'BriarPatch, 252 N Park Ave, Winter Park, FL','e-prato':'Prato, 124 N Park Ave, Winter Park, FL','e-superica':'Superica, 415 S Orlando Ave, Winter Park, FL','e-drips':'Dr. Drips Coffee Lounge, 1618 N Orange Ave, Orlando, FL',
+'d-park':'Central Park, Park Ave, Winter Park, FL','d-boat':'Scenic Boat Tour, 312 E Morse Blvd, Winter Park, FL','d-market':'Winter Park Farmers Market, 200 W New England Ave, Winter Park, FL','d-hannibal':'Hannibal Square, Winter Park, FL','d-morse':'Charles Hosmer Morse Museum of American Art, 445 N Park Ave, Winter Park, FL','d-gardens':'Kraft Azalea Garden, Winter Park, FL','d-rollins':'Rollins College, Winter Park, FL','d-village':'Winter Park Village, Winter Park, FL','d-golf':'Winter Park Golf Course, 761 Old England Ave, Winter Park, FL',
+'t-beach':'Flagler Ave, New Smyrna Beach, FL','t-idrive':'International Drive, Orlando, FL','t-universal':'Universal Orlando Resort','t-disney':'Walt Disney World Resort','t-seaworld':'SeaWorld Orlando','t-downtown':'Lake Eola Park, Orlando, FL','t-springs':'Wekiwa Springs State Park','t-ksc':'Kennedy Space Center Visitor Complex','t-airport':'Orlando International Airport (MCO)',
+'s-publix':'Publix, 440 N Orlando Ave, Winter Park, FL','s-tj':'Trader Joe\'s, 131 N Orlando Ave, Winter Park, FL','s-wf':'Whole Foods Market, 1989 Aloma Ave, Winter Park, FL','s-liquor':'ABC Fine Wine & Spirits, 401 N Orlando Ave, Winter Park, FL','s-pharm':'CVS, 839 N Orlando Ave, Winter Park, FL',
+'ev-bach':'Knowles Memorial Chapel, Rollins College, Winter Park, FL','ev-spring':'Central Park, Park Ave, Winter Park, FL','ev-fall':'Central Park, Park Ave, Winter Park, FL','ev-holiday':'Central Park, Park Ave, Winter Park, FL'};
+function mapBtn(k){var q=MAPQ[k];return q?'<a class="mapbtn" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)+'" target="_blank" rel="noopener">Open in Maps</a>':''}
 function card(c){
   var hid=F().hidden[c.k];
   if(hid && !editing) return '';
@@ -344,22 +404,24 @@ function card(c){
   if(c.tag) h+='<span class="tag">'+t(c.tag)+'</span>';
   h+='<h3>'+(IC[c.icon]||'')+'<span>'+t(c.title)+'</span></h3>';
   if(c.drive) h+='<span class="drive">'+esc(c.drive)+'</span>';
+  if(c.season) h+='<span class="season">'+esc(c.season)+'</span>';
   if(c.meta) h+='<div class="meta">'+t(c.meta)+'</div>';
   if(c.kv){h+='<dl class="kv">';c.kv.forEach(function(r){h+='<dt>'+t(r[0])+'</dt><dd>'+t(r[1])+'</dd>'});h+='</dl>'}
   (c.p||[]).forEach(function(p){h+='<p>'+t(p)+'</p>'});
   if(c.ul){h+='<ul>';c.ul.forEach(function(li){h+='<li>'+t(li)+'</li>'});h+='</ul>'}
   if(c.note) h+='<div class="note">'+t(c.note)+'</div>';
+  h+=mapBtn(c.k);
   if(c.pics){var pp=F().photos[c.pics]||[];if(pp.length){h+='<div class="pk">';pp.forEach(function(p){h+='<a href="'+esc(url(p))+'" target="_blank" rel="noopener"><img src="'+esc(url(p))+'" alt="'+esc((p.c||'')+' parking map')+'" loading="lazy">'+(p.c?'<span>'+esc(p.c)+'</span>':'')+'</a>'});h+='</div>'}}
   if(editing) h+='<button class="hidebtn" data-hide="'+c.k+'">'+(hid?'Show to guests':'Hide from guests')+'</button>';
   return h+'</article>';
 }
 
 function unitBlock(u,i){
-  var ph=F().photos[u.id], h='<div class="unit'+(i%2?' flip':'')+'" id="unit-'+u.id+'"><div class="u-photos">';
+  var mine=(HOME===u.id||HOME==='whole'), ph=F().photos[u.id], h='<div class="unit'+(i%2?' flip':'')+(HOME===u.id?' mine':'')+'" id="unit-'+u.id+'"><div class="u-photos">';
   h+='<div class="main">'+(ph[0]?'<img src="'+esc(url(ph[0]))+'" alt="'+esc(u.name)+'" loading="lazy">'+rmBtn(u.id,0):'')+'</div>';
   if(ph.length>1){h+='<div class="thumbs">';ph.slice(1,4).forEach(function(p,j){h+='<div><img src="'+esc(url(p))+'" alt="'+esc(u.name)+' photo" loading="lazy">'+rmBtn(u.id,j+1)+'</div>'});h+='</div>'}
   h+=addBtn(u.id,ph.length?'Add photo (first one is the cover)':'Add photo');
-  h+='</div><div class="u-body"><span class="tag">'+esc(u.tag)+'</span><h3>'+esc(u.name)+'</h3><div class="bio">'+field(u.bio,'A short bio for this home',true)+'</div><div class="kvbox"><dl class="kv">';
+  h+='</div><div class="u-body">'+(HOME===u.id?'<span class="yours">You’re staying here</span>':'')+'<span class="tag">'+esc(u.tag)+'</span><h3>'+esc(u.name)+'</h3><div class="bio">'+field(u.bio,'A short bio for this home',true)+'</div><div class="kvbox"><dl class="kv">';
   u.kv.forEach(function(r){h+='<dt>'+t(r[0])+'</dt><dd>'+t(r[1])+'</dd>'});
   return h+'</dl></div></div></div>';
 }
@@ -374,6 +436,21 @@ function hostsBlock(){
   return h;
 }
 
+function howtoBlock(){
+  var f=F().fields, Q=[
+   ['Get into my home?','Each home has its own private door with a keypad lock. Your code arrives in your Airbnb messages on arrival day.'],
+   ['Get on the Wi-Fi?','The network name and password are in your arrival message.'],
+   ['Light the fire pit?','It’s a wood-burning fire pit, so bring your own firewood. S’mores sticks are provided. Never leave the fire unattended, and once it’s completely out and cool, put the cover back on.'],
+   ['Do laundry?',f.laundry||'Message us and we’ll point you to it.'],
+   ['Use the putting green?',f.putting||''],
+   ['Take out the trash?','Bins are '+(f.trash_loc||'in the parking lot')+'. Bag everything, especially food. We take care of pickup, so there’s no need to move the bins.'],
+   ['Get help if something stops working?',f.lockout||'Message us in the Airbnb app.'],
+   ['Check out?','Check-out is by '+(f.checkout||'10:00 AM')+'. Toss any trash, gather used towels, turn off the lights and lock up. <a href="#checkout">See the full list</a>']
+  ];
+  var h='<section id="howto"><div class="wrap"><div class="sec-head"><div class="eyebrow">Quick answers</div><h2>How do I…</h2><p>Tap a question to see the answer. Still stuck? Message us in the Airbnb app.</p></div><div class="faq">';
+  Q.forEach(function(q){if(!q[1])return;h+='<details><summary>'+esc(q[0])+'</summary><p>'+(q[1].indexOf('<a ')>-1?q[1]:esc(q[1]))+'</p></details>'});
+  return h+'</div></div></section>';
+}
 function parkingBlock(){
   var pp=F().photos.parking||[], h='<section id="parking"><div class="wrap"><div class="sec-head"><div class="eyebrow">Before you pull in</div><h2>Parking</h2><div>'+field('parking','Where guests park, cars per unit, street parking rules',true)+'</div></div>';
   if(pp.length){
@@ -386,12 +463,11 @@ function parkingBlock(){
 
 var VIEW='desktop';
 function detectView(){
-  try{var s=localStorage.getItem('gb-view');if(s==='phone'||s==='desktop')return s}catch(e){}
-  var mm=window.matchMedia?function(q){return window.matchMedia(q).matches}:function(){return false};
+    var mm=window.matchMedia?function(q){return window.matchMedia(q).matches}:function(){return false};
   return (mm('(max-width:760px)')||(mm('(pointer:coarse)')&&Math.min(screen.width,screen.height)<600))?'phone':'desktop';
 }
 function setView(v){VIEW=v;document.documentElement.setAttribute('data-view',v);try{localStorage.setItem('gb-view',v)}catch(e){}render()}
-function viewSwitch(){return '<div class="viewsw" role="group" aria-label="Layout"><span>Viewing on</span><button data-view="phone" aria-pressed="'+(VIEW==='phone')+'">Phone</button><button data-view="desktop" aria-pressed="'+(VIEW==='desktop')+'">Computer</button></div>'}
+function viewSwitch(){return '';return '<div class="viewsw" role="group" aria-label="Layout"><span>Viewing on</span><button data-view="phone" aria-pressed="'+(VIEW==='phone')+'">Phone</button><button data-view="desktop" aria-pressed="'+(VIEW==='desktop')+'">Computer</button></div>'}
 
 function homesBlock(){
   var h='<section id="homes"><div class="wrap"><div class="sec-head"><div class="eyebrow">The property</div><h2>Three homes, one courtyard</h2><p>The Courtyard is a 1920s Winter Park property with three private homes that share one beautiful outdoor space. Here’s a little about each one.</p></div>';
@@ -403,26 +479,57 @@ var SUNPALM='<svg class="sunpalm" viewBox="0 0 200 170" aria-hidden="true"><g cl
 var WAVES='<svg class="waves" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C150 5 300 50 450 28S750 0 900 26 1100 45 1200 22V70H0z" fill="var(--wave1)"/><path d="M0 46C170 24 320 64 500 44S800 18 960 42 1120 58 1200 40V70H0z" fill="var(--wave2)"/><path d="M0 60C180 46 360 72 560 58S880 44 1040 58 1160 64 1200 56V70H0z" fill="var(--bg)"/></svg>';
 
 function heroBlock(){
+  var ph=F().photos.hero, first=ph[0];
+  var h='<header class="cover">'+(first?'<img src="'+esc(url(first))+'" alt="The Courtyard at night, with string lights over the putting green">':'')+'<div class="wrap"><div class="eyebrow">Guestbook · Winter Park, Florida</div><h1>Welcome to <em>The Courtyard</em></h1><div class="hand">Beach-house vibes, Winter Park address.</div></div></header>';
+  return h;
+}
+function reelBlock(){
   var ph=F().photos.hero;
-  var h='<header class="hero">'+SUNPALM+'<div class="wrap">'+viewSwitch()+'<div class="top"><div><div class="eyebrow">Guestbook · Winter Park, Florida</div><h1>Welcome to <em>The Courtyard</em></h1><div class="addr">Winter Park, FL</div></div><div class="hand">Beach-house vibes, Winter Park address.</div></div></div>';
-  h+='<div class="reel"><div class="track" id="track" tabindex="0" aria-label="Photos of The Courtyard">';
-  ph.forEach(function(p,i){h+='<figure class="slide"><img src="'+esc(url(p))+'" alt="'+esc(p.c||'The Courtyard')+'"'+(i>1?' loading="lazy"':'')+'>'+(p.c?'<figcaption>'+esc(p.c)+'</figcaption>':'')+rmBtn('hero',i)+'</figure>'});
-  if(editing) h+='<button class="add-slide" data-act="add" data-grp="hero">'+(uploading?'Uploading…':'+ Add listing photos')+'</button>';
+  var h='<section class="hero reelband" id="photos"><div class="wrap"><h2 class="reel-title">Take a look around</h2></div><div class="reel"><div class="track" id="track" tabindex="0" aria-label="Photos of The Courtyard">';
+  ph.forEach(function(p,i){h+='<figure class="slide"><img src="'+esc(url(p))+'" alt="'+esc(p.c||'The Courtyard')+'" loading="lazy">'+(p.c?'<figcaption>'+esc(p.c)+'</figcaption>':'')+'</figure>'});
   h+='</div>';
   if(ph.length>1) h+='<div class="reel-ctl"><button id="prev" aria-label="Previous photo">‹</button><span class="count" id="count">1 / '+ph.length+'</span><button id="next" aria-label="Next photo">›</button></div>';
-  return h+'</div>'+WAVES+'</header>';
+  return h+'</div>'+WAVES+'</section>';
 }
 
+var HOMES={
+ whole:{label:'Whole Property',park:'All 7 spaces in the gravel lot are yours.',map:'Whole Property',sleeps:'Up to 20 guests across all three homes',unit:null},
+ bungalow:{label:'The Bungalow',park:'Your 4 spaces are along the front fence. Pull up, then back in.',map:'The Bungalow',sleeps:'Sleeps 10',unit:'bungalow'},
+ loft:{label:'The Loft',park:'Your 2 spaces are along the back fence. Pull straight in.',map:'The Loft',sleeps:'Sleeps 6',unit:'loft'},
+ suite:{label:'The Suite',park:'Your space is along the back fence. Pull straight in.',map:'The Suite',sleeps:'Sleeps 4',unit:'suite'}
+};
+var HOME=null;
+function initHome(){
+  try{var q=new URLSearchParams(location.search).get('home');if(q&&HOMES[q]){HOME=q;localStorage.setItem('gb-home',q);return}}catch(e){}
+  try{var s=localStorage.getItem('gb-home');if(s&&HOMES[s])HOME=s}catch(e){}
+}
+function arriveBlock(){
+  var h='<section id="arrive"><div class="wrap"><div class="eyebrow">Arriving now</div><h2 style="font-size:clamp(1.9rem,4.5vw,2.6rem);margin-top:.35rem">Where are you staying?</h2><div class="stay" role="group" aria-label="Choose your home">';
+  ['bungalow','loft','suite','whole'].forEach(function(k){h+='<button data-home="'+k+'" aria-pressed="'+(HOME===k)+'">'+HOMES[k].label+'</button>'});
+  h+='</div>';
+  var H=HOMES[HOME], f=F().fields;
+  if(!H){return h+'<div class="arrive"><p class="pick">Tap your home above and we’ll show you exactly where to park and what to expect when you pull in.</p></div></div></section>'}
+  var m=(F().photos.parking||[]).filter(function(p){return p.c===H.map})[0];
+  h+='<div class="arrive"><div><h3>Welcome to '+esc(H.label)+'</h3><ol class="steps">';
+  h+='<li><span class="n">1</span><div><b>Check-in is after '+esc(f.checkin||'4:00 PM')+'</b>Check-out is by '+esc(f.checkout||'10:00 AM')+'.</div></li>';
+  h+='<li><span class="n">2</span><div><b>Park in the gravel lot</b>'+esc(H.park)+' Please keep off the grass and the street.</div></li>';
+  h+='<li><span class="n">3</span><div><b>'+(H.unit?'Find your door':'Find your doors')+'</b>'+(H.unit?'Your home has its own private door with a keypad lock.':'Each home has its own private door with a keypad lock.')+' Your code arrives in your Airbnb messages on arrival day.</div></li>';
+  h+='<li><span class="n">4</span><div><b>Get settled</b>The Wi-Fi network and password are in your arrival message. '+esc(H.sleeps)+'.'+(H.unit?' <a href="#unit-'+H.unit+'">More about your home</a>':' <a href="#homes">More about the homes</a>')+'</div></li>';
+  h+='</ol></div>';
+  if(m) h+='<a class="map" href="'+esc(url(m))+'" target="_blank" rel="noopener"><img src="'+esc(url(m))+'" alt="'+esc(H.label)+' parking map"><span>Your parking map. Tap to open it full size.</span></a>';
+  return h+'</div></div></section>';
+}
 function render(){
   ALL={};
-  var h=heroBlock();
+  var h=heroBlock()+arriveBlock();
   h+='<nav class="chips" aria-label="Sections"><div class="wrap">';
-  SECTIONS.forEach(function(s){h+='<a href="#'+s.id+'">'+s.nav+'</a>'});
-  h+='</div></nav>';
+  h+='<a href="#arrive">Arriving</a><a href="#photos">Photos</a>';SECTIONS.forEach(function(s){h+='<a href="#'+s.id+'">'+s.nav+'</a>'});
+  h+='</div></nav>'+reelBlock();
   SECTIONS.forEach(function(s){
     if(s.custom==='hosts'){h+=hostsBlock();return}
     if(s.custom==='homes'){h+=homesBlock();return}
     if(s.custom==='parking'){h+=parkingBlock();return}
+    if(s.custom==='howto'){h+=howtoBlock();return}
     h+='<section id="'+s.id+'"'+(s.sandy?' class="sandy"':'')+'><div class="wrap"><div class="sec-head"><div class="eyebrow">'+s.eyebrow+'</div><h2>'+t(s.title)+'</h2><p>'+t(s.intro)+'</p></div><div class="grid">';
     s.cards.forEach(function(c){h+=card(c)});
     h+='</div>';
@@ -512,6 +619,7 @@ document.addEventListener('change',function(e){
 document.addEventListener('click',function(e){
   var b=e.target.closest&&e.target.closest('button'); if(!b) return;
   if(b.dataset.view){setView(b.dataset.view);return}
+  if(b.dataset.home){HOME=b.dataset.home;try{localStorage.setItem('gb-home',HOME)}catch(e){}render();return}
   if(b.id==='b-edit'){draft=JSON.parse(JSON.stringify(S));editing=true;render()}
   else if(b.id==='b-cancel'){editing=false;draft=null;render()}
   else if(b.dataset.hide){var k=b.dataset.hide;if(draft.hidden[k])delete draft.hidden[k];else draft.hidden[k]=true;render()}
@@ -532,7 +640,9 @@ document.addEventListener('click',function(e){
 });
 
 VIEW=detectView();document.documentElement.setAttribute('data-view',VIEW);
+initHome();
 render();
+if(window.matchMedia){var mq=window.matchMedia('(max-width:760px)');var onmq=function(){var v=detectView();if(v!==VIEW){VIEW=v;document.documentElement.setAttribute('data-view',v);render()}};if(mq.addEventListener)mq.addEventListener('change',onmq);else if(mq.addListener)mq.addListener(onmq)}
 if(window.claude&&window.claude.use){
   window.claude.use('user').then(function(u){ if(!u) return null; return u.canEdit(); })
   .then(function(ok){ if(ok){canWrite=true;render()} }).catch(function(){});
