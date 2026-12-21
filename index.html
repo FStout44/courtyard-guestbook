@@ -204,14 +204,25 @@ button:focus-visible{outline:2px solid var(--glass);outline-offset:2px}
 .mapbtn{align-self:flex-start;display:inline-flex;align-items:center;gap:.35rem;font-size:.85rem;font-weight:700;text-decoration:none;color:var(--ocean);border:1.5px solid color-mix(in srgb,var(--ocean) 35%,transparent);border-radius:999px;padding:.25rem .8rem;margin-top:.15rem}
 .mapbtn:hover{background:color-mix(in srgb,var(--glass) 18%,transparent)}
 /* how do i */
-.faq{display:flex;flex-direction:column;gap:.6rem;max-width:760px}
-.faq details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.95rem 1.15rem}
-.faq summary{cursor:pointer;font-weight:700;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+#howto{background:linear-gradient(180deg,color-mix(in srgb,var(--sky2) 75%,var(--bg)),var(--bg))}
+.faq-wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:2rem;align-items:start}
+.faq-head h2{font-size:clamp(1.9rem,4.5vw,2.6rem);margin:.35rem 0 .8rem}
+.faq-head p{margin:0;color:var(--muted)}
+.faq-sig{font-family:var(--f-hand);font-size:1.7rem;color:var(--coral);margin-top:.8rem}
+.faq{display:flex;flex-direction:column;gap:.7rem}
+.faq details{background:var(--surface);border-radius:16px;padding:.85rem 1.1rem;box-shadow:0 4px 14px rgba(120,80,40,.08);border:1px solid color-mix(in srgb,var(--sun) 25%,var(--line))}
+.faq details[open]{border-color:color-mix(in srgb,var(--coral) 45%,transparent)}
+.faq summary{cursor:pointer;font-family:var(--f-display);font-size:1.25rem;list-style:none;display:flex;align-items:center;gap:.8rem}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";color:var(--coral);font-size:1.3rem;line-height:1}
+.faq .qi{flex:none;width:40px;height:40px;border-radius:50%;background:color-mix(in srgb,var(--sun) 22%,var(--surface));display:grid;place-items:center}
+.faq .qi svg{width:24px;height:24px}
+.faq .qt{flex:1}
+.faq summary::after{content:"+";color:var(--coral);font-family:var(--f-body);font-size:1.5rem;line-height:1}
 .faq details[open] summary::after{content:"–"}
-.faq details p,.faq details ul{margin:.6rem 0 0}
-.faq details ul{padding-left:1.1rem}
+.faq details p{margin:.7rem 0 .2rem 3.3rem}
+@media (max-width:760px){.faq-wrap{grid-template-columns:minmax(0,1fr)}.faq details p{margin-left:0}}
+:root[data-view="phone"] .faq-wrap{grid-template-columns:minmax(0,1fr)}
+:root[data-view="phone"] .faq details p{margin-left:0}
 .season{align-self:flex-start;font-size:.8rem;font-weight:700;color:var(--coral)}
 @media (max-width:760px){.arrive{grid-template-columns:minmax(0,1fr)}}
 :root[data-view="phone"] .arrive{grid-template-columns:minmax(0,1fr);padding:1.1rem}
@@ -438,18 +449,18 @@ function hostsBlock(){
 
 function howtoBlock(){
   var f=F().fields, Q=[
-   ['Get into my home?','Each home has its own private door with a keypad lock. Your code arrives in your Airbnb messages on arrival day.'],
-   ['Get on the Wi-Fi?','The network name and password are in your arrival message.'],
-   ['Light the fire pit?','It’s a wood-burning fire pit, so bring your own firewood. S’mores sticks are provided. Never leave the fire unattended, and once it’s completely out and cool, put the cover back on.'],
-   ['Do laundry?',f.laundry||'Message us and we’ll point you to it.'],
-   ['Use the putting green?',f.putting||''],
-   ['Take out the trash?','Bins are '+(f.trash_loc||'in the parking lot')+'. Bag everything, especially food. We take care of pickup, so there’s no need to move the bins.'],
-   ['Get help if something stops working?',f.lockout||'Message us in the Airbnb app.'],
-   ['Check out?','Check-out is by '+(f.checkout||'10:00 AM')+'. Toss any trash, gather used towels, turn off the lights and lock up. <a href="#checkout">See the full list</a>']
+   ['key','Get into my home?','Easy. Each home has its own private door with a keypad lock, and we’ll send your code in your Airbnb messages on arrival day. Punch it in and you’re home.'],
+   ['phone','Get on the Wi-Fi?','Your network name and password are waiting in your arrival message, so you can get connected the minute you walk in.'],
+   ['fire','Light the fire pit?','Grab some firewood on your way in (it’s a wood-burning pit) and we’ve got the s’mores sticks covered. Just keep an eye on the flames, and once the fire is completely out and cool, slide the cover back on.'],
+   ['shell','Do laundry?','The Bungalow has its own washer and dryer. The Loft and the Suite share a laundry room, so be kind and move your load along when it’s done.'],
+   ['flag','Use the putting green?','Putters and balls are all set out for you. The white boxes along the edge are tee boxes, so make up your own course and settle the bragging rights. Any shoes are fine on the turf.'],
+   ['bag','Take out the trash?','Bag it up (especially food, so the critters stay out) and drop it in the bins '+esc(f.trash_loc||'in the parking lot')+'. We handle pickup, so you never need to move the bins.'],
+   ['sun','Get help if something stops working?','Message us in the Airbnb app, day or night. We’re local, so whether it’s the A/C, the power, the water or a lock, we can usually sort it out quickly.'],
+   ['wave','Check out?','Check-out is by '+esc(f.checkout||'10:00 AM')+'. Toss any trash, gather your used towels, turn off the lights and lock up. That’s it, we’ll take care of the rest. <a href="#checkout">See the full list</a>']
   ];
-  var h='<section id="howto"><div class="wrap"><div class="sec-head"><div class="eyebrow">Quick answers</div><h2>How do I…</h2><p>Tap a question to see the answer. Still stuck? Message us in the Airbnb app.</p></div><div class="faq">';
-  Q.forEach(function(q){if(!q[1])return;h+='<details><summary>'+esc(q[0])+'</summary><p>'+(q[1].indexOf('<a ')>-1?q[1]:esc(q[1]))+'</p></details>'});
-  return h+'</div></div></section>';
+  var h='<section id="howto"><div class="wrap"><div class="faq-wrap"><div class="faq-head"><div class="eyebrow">We’ve got you</div><h2>How do I…</h2><p>Little questions come up on every trip. Here are the ones we hear most. Tap one to open it, and if you don’t see yours, just message us. We’re always happy to help.</p><div class="faq-sig">— Forrest &amp; Marjorie</div></div><div class="faq">';
+  Q.forEach(function(q,i){h+='<details'+(i===0?' open':'')+'><summary><span class="qi">'+(IC[q[0]]||'')+'</span><span class="qt">'+esc(q[1])+'</span></summary><p>'+q[2]+'</p></details>'});
+  return h+'</div></div></div></section>';
 }
 function parkingBlock(){
   var pp=F().photos.parking||[], h='<section id="parking"><div class="wrap"><div class="sec-head"><div class="eyebrow">Before you pull in</div><h2>Parking</h2><div>'+field('parking','Where guests park, cars per unit, street parking rules',true)+'</div></div>';
@@ -500,7 +511,7 @@ var HOMES={
 };
 var HOME=null;
 function initHome(){
-  try{var q=new URLSearchParams(location.search).get('home');if(q&&HOMES[q]){HOME=q;localStorage.setItem('gb-home',q);return}}catch(e){}
+  try{var q=new URLSearchParams(location.search).get('home');if(q&&HOMES[q]){HOME=q;localStorage.setItem('gb-home',q);try{history.replaceState(null,'','/'+location.hash)}catch(e){}return}}catch(e){}
   try{var s=localStorage.getItem('gb-home');if(s&&HOMES[s])HOME=s}catch(e){}
 }
 function arriveBlock(){
