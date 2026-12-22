@@ -142,7 +142,7 @@ button:focus-visible{outline:2px solid var(--glass);outline-offset:2px}
 .pk-units{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1rem}
 .pk-units a{display:block;border-radius:14px;overflow:hidden;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
 .pk-units img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
-.pk-units b{display:block;padding:.6rem .85rem;font-size:1rem}
+.pk-units b{display:flex;align-items:center;gap:.45rem;padding:.6rem .85rem 0;font-size:1rem}.pk-units .pk-how{display:block;padding:.2rem .85rem .75rem;font-size:.92rem;color:var(--muted);line-height:1.45}.pk-dot{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;flex:none}.pk-maincap{margin-top:.6rem}.pk-maincap b{display:flex;align-items:center;gap:.45rem;font-size:1rem}.pk-maincap .pk-how{display:block;color:var(--muted);font-size:.95rem}
 .pk-tip{margin:.9rem 0 0;font-size:.92rem;color:var(--muted)}
 @media (max-width:760px){.pk-units{grid-template-columns:minmax(0,1fr)}}
 
@@ -249,7 +249,7 @@ button:focus-visible{outline:2px solid var(--glass);outline-offset:2px}
 "pets":"Booking the whole property? Up to 2 dogs are welcome at $150 each. Booking one home? Pets are by approval only, so message us first.",
 "host_names":"Forrest & Marjorie",
 "trash_loc":"in the gravel parking lot, along the right-hand fence",
-"parking":"Please park only in the gravel lot, never on the grass or on the street. Booked the whole property? All 7 spaces are yours. Otherwise, the Bungalow has 4 spaces along the front fence (pull up, then back in), the Loft has 2 and the Suite has 1 along the back fence (pull straight in). Tap your home's map below to see exactly where to park.",
+"parking":"Please park only in the gravel lot, never on the grass or on the street. Each spot has a sign with its home's name and color, so just look for yours. Booked the whole property? All 7 spots are yours. Tap a map to see it full size.",
 "host_bio":"Hey, we’re Forrest and Marjorie! We’re Central Florida locals who love to travel, and our favorite trips have always been the ones where the place we stayed felt like part of the adventure.\n\nThat’s what we wanted this place to be: an easy home base after a full day out, with room to slow down by the fire pit or sink a few putts under the lights. We hope The Courtyard feels like your own little getaway, and we can’t wait to share our favorite local spots with you.",
 "bio_bungalow":"Our 1920s craftsman bungalow is the heart of The Courtyard. It has three bedrooms, a classic brick fireplace, a bright front sunroom for slow mornings, and a full kitchen with a gas range and plenty of counter space. There’s room for the whole crew, with the shared courtyard just out back.",
 "bio_suite":"Tucked behind the bungalow, The Suite is a quiet, private retreat with its own entrance. It has a kitchenette with an electric cooktop, mini-split A/C, and a walk-in glass shower. Perfect for couples or a work trip.",
@@ -471,8 +471,10 @@ function howtoBlock(){
 function parkingBlock(){
   var pp=F().photos.parking||[], h='<section id="parking"><div class="wrap"><div class="sec-head"><div class="eyebrow">Before you pull in</div><h2>Parking</h2><div>'+field('parking','Where guests park, cars per unit, street parking rules',true)+'</div></div>';
   if(pp.length){
-    var m=pp[0]; h+='<a class="pk-main" href="'+esc(url(m))+'" target="_blank" rel="noopener"><img src="'+esc(url(m))+'" alt="'+esc((m.c||'')+' parking map')+'" loading="lazy">'+'</a>';
-    if(pp.length>1){h+='<div class="pk-units">';pp.slice(1).forEach(function(p){h+='<a href="'+esc(url(p))+'" target="_blank" rel="noopener"><img src="'+esc(url(p))+'" alt="'+esc((p.c||'')+' parking map')+'" loading="lazy"><b>'+esc(p.c||'')+'</b></a>'});h+='</div>'}
+    var PK={'Whole Property':['#D7393F','Booked the whole Courtyard?',HOMES.courtyard.park],'The Bungalow':['#1E6FB8','The Bungalow · 4 blue spots',HOMES.bungalow.park],'The Loft':['#2E8B57','The Loft · 2 green spots',HOMES.loft.park],'The Suite':['#E0AE00','The Suite · 1 yellow spot',HOMES.suite.park]};
+    function pkCap(c){var k=PK[c];return k?'<b><i class="pk-dot" style="background:'+k[0]+'"></i>'+esc(k[1])+'</b><span class="pk-how">'+esc(k[2])+'</span>':'<b>'+esc(c||'')+'</b>'}
+    var m=pp[0]; h+='<a class="pk-main" href="'+esc(url(m))+'" target="_blank" rel="noopener"><img src="'+esc(url(m))+'" alt="'+esc((m.c||'')+' parking map')+'" loading="lazy">'+'</a><div class="pk-maincap">'+pkCap(m.c)+'</div>';
+    if(pp.length>1){h+='<div class="pk-units">';pp.slice(1).forEach(function(p){h+='<a href="'+esc(url(p))+'" target="_blank" rel="noopener"><img src="'+esc(url(p))+'" alt="'+esc((p.c||'')+' parking map')+'" loading="lazy">'+pkCap(p.c)+'</a>'});h+='</div>'}
     h+='<p class="pk-tip">Tap any map to open it full size.</p>';
   }
   return h+'</div></section>';
@@ -510,10 +512,10 @@ function reelBlock(){
 }
 
 var HOMES={
- courtyard:{label:'The Courtyard',park:'All 7 spaces in the gravel lot are yours.',map:'Whole Property',sleeps:'Up to 20 guests across all three homes',unit:null},
- bungalow:{label:'The Bungalow',park:'Your 4 spaces are along the front fence. Pull up, then back in.',map:'The Bungalow',sleeps:'Sleeps 10',unit:'bungalow'},
- loft:{label:'The Loft',park:'Your 2 spaces are along the back fence. Pull straight in.',map:'The Loft',sleeps:'Sleeps 6',unit:'loft'},
- suite:{label:'The Suite',park:'Your space is along the back fence. Pull straight in.',map:'The Suite',sleeps:'Sleeps 4',unit:'suite'}
+ courtyard:{label:'The Courtyard',park:'All 7 spots in the gravel lot are yours: 3 along the back fence (pull straight in) and 4 along the front fence (pull up, then back in).',map:'Whole Property',sleeps:'Up to 20 guests across all three homes',unit:null},
+ bungalow:{label:'The Bungalow',park:'Your 4 blue Bungalow spots are along the front fence. Pull up toward the putting green, then back in.',map:'The Bungalow',sleeps:'Sleeps 10',unit:'bungalow'},
+ loft:{label:'The Loft',park:'Your 2 green Loft spots are along the back fence, center and right. Follow the drive to the back fence and pull straight in.',map:'The Loft',sleeps:'Sleeps 6',unit:'loft'},
+ suite:{label:'The Suite',park:'Your yellow Suite spot is on the far left of the back fence. Follow the drive to the back fence and pull straight in.',map:'The Suite',sleeps:'Sleeps 4',unit:'suite'}
 };
 var HOME=null;
 function initHome(){
