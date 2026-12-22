@@ -309,7 +309,7 @@ var SECTIONS=[
   intro:'Make yourself at home. This book has everything you need for your stay, plus the places we send our own friends and family.',
   cards:[
    {k:'w-note',icon:'shell',title:'A note from your hosts',p:['{{welcome_note|A short personal welcome (2–3 sentences)|long}}']},
-   {k:'w-arrive',icon:'key',title:'Getting in',kv:[['Check-in','after {{checkin|4:00 PM}}'],['Check-out','by {{checkout|10:00 AM}}'],['Entry','{{entry|Smart lock / keypad / lockbox}}'],['Your code','Sent in your booking messages on arrival day']]}
+   {k:'w-arrive',icon:'key',title:'Getting in',kv:[['Check-in','after {{checkin|4:00 PM}}'],['Check-out','by {{checkout|10:00 AM}}'],['Entry','{{entry|Smart lock / keypad / lockbox}}'],['Your code','Sent in your Airbnb messages 2 days before check-in']]}
   ]},
  {id:'parking',nav:'Parking',custom:'parking'},
  {id:'hosts',nav:'Your Hosts',custom:'hosts'},
@@ -396,9 +396,9 @@ var SECTIONS=[
  {id:'checkout',nav:'Check-Out',eyebrow:'Before you go',title:'Check-out',
   intro:'Check-out is by {{checkout|10:00 AM}}. Our cleaners take care of the rest, so there are just a few quick things before you go.',
   cards:[
-   {k:'co-inside',icon:'key',title:'Before you go',ul:['Throw away any trash','Gather your used towels','Turn off the lights','Lock all doors']},
-   {k:'co-outside',icon:'fire',title:'Courtyard',ul:['If you had a fire, make sure it’s completely out']},
-   {k:'co-final',icon:'wave',title:'Last look',ul:['Check drawers, closets and outlets for chargers','Sign out of your streaming apps on the Fire TV','Leave the beds as they are, we’ll take care of them']}
+   {k:'co-inside',icon:'key',title:'Inside',ul:['Leave the beds as they are (and the air mattress or pull-out), we’ll take care of them','Pile used towels on the bathroom floor','Put dishes in the sink or dishwasher','Toss trash in the kitchen bins']},
+   {k:'co-outside',icon:'fire',title:'Courtyard',ul:['If you used the fire pit, make sure it’s completely out and the cover is back on']},
+   {k:'co-final',icon:'wave',title:'Last look',ul:['Set the thermostat to 78','Turn off the lights and lock up','Take one last look for chargers and personal items','Sign out of your streaming apps on the Fire TV']}
   ]}
 ];
 
@@ -449,7 +449,7 @@ function hostsBlock(){
 
 function howtoBlock(){
   var f=F().fields, Q=[
-   ['key','Get into my home?','Each home has its own private door with a keypad lock, and we’ll send your code in your Airbnb messages on arrival day.<ul><li>Enter your code, then press the <b>checkmark</b>.</li><li><b>Wait for the chime</b> before you open the door. Opening too early can jam the lock.</li><li>To lock it when you leave, just <b>press and hold the checkmark</b>.</li></ul>'],
+   ['key','Get into my home?','Each home has its own private door with a keypad lock, and we’ll send your code in your Airbnb messages 2 days before check-in.<ul><li>Enter your code, then press the <b>checkmark</b>.</li><li><b>Wait for the chime</b> before you open the door. Opening too early can jam the lock.</li><li>To lock it when you leave, just <b>press and hold the checkmark</b>.</li></ul>'],
    ['phone','Get on the Wi-Fi?','Your network name and password are waiting in your arrival message, so you can get connected the minute you walk in.'],
 ['sun','Adjust the temperature?','The Bungalow has a simple wall thermostat. The Loft and the Suite have mini-split units with a remote, so just point and set. Keeping doors and windows closed helps the A/C keep up in the Florida heat.'],
    ['phone','Watch TV?','Every TV has an Amazon Fire TV Stick. Sign into your own Netflix, Hulu or whatever you love and settle in. Just remember to sign out before you head home.'],
@@ -462,7 +462,7 @@ function howtoBlock(){
    ['key','Find the fire extinguisher and first-aid kit?','Both are under the kitchen sink in every home. We hope you never need them.'],
    ['bag','Take out the trash?','Bag it up (especially food, so the critters stay out) and drop it in the bins '+esc(f.trash_loc||'in the parking lot')+'. We handle pickup, so you never need to move the bins.'],
    ['sun','Get help if something stops working?','Message us in the Airbnb app, day or night. We’re local, so whether it’s the A/C, the power, the water or a lock, we can usually sort it out quickly.'],
-   ['wave','Check out?','Check-out is by '+esc(f.checkout||'10:00 AM')+'. Toss any trash, gather your used towels, turn off the lights and lock up. That’s it, we’ll take care of the rest. <a href="#checkout">See the full list</a>']
+   ['wave','Check out?','Check-out is by '+esc(f.checkout||'10:00 AM')+'. Leave the beds as they are, pile used towels on the bathroom floor, put dishes in the sink or dishwasher, set the thermostat to 78, turn off the lights and lock up. That’s it, we’ll take care of the rest. <a href="#checkout">See the full list</a>']
   ];
   var h='<section id="howto"><div class="wrap"><div class="faq-wrap"><div class="faq-head"><div class="eyebrow">We’ve got you</div><h2>How do I…</h2><p>Little questions come up on every trip. Here are the ones we hear most. Tap one to open it, and if you don’t see yours, just message us. We’re always happy to help.</p><div class="faq-sig">— Forrest &amp; Marjorie</div></div><div class="faq">';
   Q.forEach(function(q,i){h+='<details'+(i===0?' open':'')+'><summary><span class="qi">'+(IC[q[0]]||'')+'</span><span class="qt">'+esc(q[1])+'</span></summary><div class="ans">'+q[2]+'</div></details>'});
@@ -532,7 +532,7 @@ function arriveBlock(){
   h+='<div class="arrive"><div><h3>Welcome to '+esc(H.label)+'</h3><ol class="steps">';
   h+='<li><span class="n">1</span><div><b>Check-in is after '+esc(f.checkin||'4:00 PM')+'</b>Check-out is by '+esc(f.checkout||'10:00 AM')+'.</div></li>';
   h+='<li><span class="n">2</span><div><b>Park in the gravel lot</b>'+esc(H.park)+' Please keep off the grass and the street.</div></li>';
-  h+='<li><span class="n">3</span><div><b>'+(H.unit?'Find your door':'Find your doors')+'</b>'+(H.unit?'Your home has its own private door with a keypad lock.':'Each home has its own private door with a keypad lock.')+' Your code arrives in your Airbnb messages on arrival day. Enter it, press the checkmark and <b style="display:inline">wait for the chime</b> before opening. To lock up, press and hold the checkmark.</div></li>';
+  h+='<li><span class="n">3</span><div><b>'+(H.unit?'Find your door':'Find your doors')+'</b>'+(H.unit?'Your home has its own private door with a keypad lock.':'Each home has its own private door with a keypad lock.')+' Your code arrives in your Airbnb messages 2 days before check-in. Enter it, press the checkmark and <b style="display:inline">wait for the chime</b> before opening. To lock up, press and hold the checkmark.</div></li>';
   h+='<li><span class="n">4</span><div><b>Get settled</b>The Wi-Fi network and password are in your arrival message. '+esc(H.sleeps)+'.'+(H.unit?' <a href="#unit-'+H.unit+'">More about your home</a>':' <a href="#homes">More about the homes</a>')+'</div></li>';
   h+='</ol></div>';
   if(m) h+='<a class="map" href="'+esc(url(m))+'" target="_blank" rel="noopener"><img src="'+esc(url(m))+'" alt="'+esc(H.label)+' parking map"><span>Your parking map. Tap to open it full size.</span></a>';
@@ -552,7 +552,7 @@ function render(){
     h+='<section id="'+s.id+'"'+(s.sandy?' class="sandy"':'')+'><div class="wrap"><div class="sec-head"><div class="eyebrow">'+s.eyebrow+'</div><h2>'+t(s.title)+'</h2><p>'+t(s.intro)+'</p></div><div class="grid">';
     s.cards.forEach(function(c){h+=card(c)});
     h+='</div>';
-    if(s.id==='welcome') h+='<div class="callout">Door codes are never printed in this book. Yours arrives in your booking messages on arrival day.</div>';
+    if(s.id==='welcome') h+='<div class="callout">Door codes are never printed in this book. Yours arrives in your Airbnb messages 2 days before check-in.</div>';
     h+='</div></section>';
   });
   h+='<footer><div class="wrap"><h2>Thanks for staying with us</h2>'+
