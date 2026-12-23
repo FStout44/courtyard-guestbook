@@ -314,6 +314,12 @@ footer .credits{font-size:.75rem;color:#9FBFC0;margin-top:2rem}
 .lockph{min-height:180px}
 :root[data-view="desktop"] .grid.c5{grid-template-columns:repeat(5,minmax(0,1fr));gap:2rem 1.6rem}
 @media (max-width:1050px){:root[data-view="desktop"] .grid.c5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.plan{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;margin:0 0 2.6rem}
+.plan figure{margin:0;border-radius:16px;overflow:hidden;aspect-ratio:3/2;background:#fff;border:1px solid var(--line)}
+.plan img{width:100%;height:100%;object-fit:cover;display:block}
+.plan .fp img{object-fit:contain;padding:10px}
+@media (max-width:760px){.plan{grid-template-columns:minmax(0,1fr)}}
+:root[data-view="phone"] .plan{grid-template-columns:minmax(0,1fr)}
 /* responsive */
 @media (max-width:900px){.glance{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.favs,.lockrow,.contacts,.co{grid-template-columns:minmax(0,1fr)}.crow{grid-template-columns:8.5rem 1fr}.prow-ph.n3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.banner .inset{top:1.2rem;width:110px}.topph{aspect-ratio:3/2}.co .topph{aspect-ratio:3/2}}
@@ -457,7 +463,7 @@ var SECTIONS=[
    {k:'t-ksc',icon:'flag',title:'Kennedy Space Center & Cocoa Beach',drive:'about 55 miles',meta:'Merritt Island · Space Coast',p:['See the Space Shuttle Atlantis and real rockets. Check the launch schedule, you might catch one. Then cool off at Cocoa Beach, about half an hour south, with its pier and Ron Jon Surf Shop.']},
    {k:'t-airport',icon:'car',title:'Airports',drive:'about 14 and 20 miles',meta:'Orlando International (MCO) · Orlando Sanford (SFB)',p:['Orlando International (MCO) is about 14 miles away and Orlando Sanford (SFB) about 20 miles.']}
   ]},
- {id:'shop',cols:5,nav:'Groceries',eyebrow:'Stock up',title:'Groceries & essentials',sandy:true,
+ {id:'shop',cols:5,top:{img:'top-loft-kitchen.jpg',pos:'50% 55%'},nav:'Groceries',eyebrow:'Stock up',title:'Groceries & essentials',sandy:true,
   intro:'Everything you need is close by.',
   cards:[
    {k:'s-publix',icon:'bag',title:'Publix',meta:'440 N Orlando Ave, Winter Park (Winter Park Village)',p:['Florida’s grocery store. Grab a Pub Sub from the deli for a beach day.']},
@@ -564,7 +570,7 @@ function setView(v){VIEW=v;document.documentElement.setAttribute('data-view',v);
 function viewSwitch(){return '';return '<div class="viewsw" role="group" aria-label="Layout"><span>Viewing on</span><button data-view="phone" aria-pressed="'+(VIEW==='phone')+'">Phone</button><button data-view="desktop" aria-pressed="'+(VIEW==='desktop')+'">Computer</button></div>'}
 
 function homesBlock(){
-  var h='<section id="homes"><div class="wrap"><div class="sec-head"><div class="eyebrow">The property</div><h2>Three homes, one courtyard</h2><p>The Courtyard is a 1920s Winter Park property with three private homes that share one beautiful outdoor space. Here’s a little about each one.</p></div>';
+  var h='<section id="homes"><div class="wrap"><div class="sec-head"><div class="eyebrow">The property</div><h2>Three homes, one courtyard</h2><p>The Courtyard is a 1920s Winter Park property with three private homes that share one beautiful outdoor space. Here’s a little about each one.</p></div><div class="plan"><figure><img src="images/plan-aerial.jpg" alt="Bird’s-eye view of The Courtyard" loading="lazy"></figure><figure class="fp"><img src="images/plan-floor.jpg" alt="Floor plans of the three homes" loading="lazy"></figure></div>';
   UNITS.forEach(function(u,i){h+=unitBlock(u,i)});
   return h+'</div></section>';
 }
