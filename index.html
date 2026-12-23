@@ -227,6 +227,106 @@ button:focus-visible{outline:2px solid var(--glass);outline-offset:2px}
 @media (max-width:760px){.arrive{grid-template-columns:minmax(0,1fr)}}
 :root[data-view="phone"] .arrive{grid-template-columns:minmax(0,1fr);padding:1.1rem}
 :root[data-view="phone"] .cover{min-height:clamp(380px,62vh,560px)}
+/* ===== booklet look (12/2026) ===== */
+section{padding-block:4.4rem}
+.sec-head{margin-bottom:2rem}
+.sec-head h2{margin-top:.1rem}
+.sec-head p{font-size:1.02rem;max-width:58ch}
+/* cards: editorial items, thin top rule, no boxes or icons */
+.grid{gap:2.2rem 2rem}
+:root[data-view="desktop"] .grid{gap:2.4rem 2.2rem}
+.card,:root[data-view="desktop"] .card,:root[data-view="phone"] .card{background:transparent;border:0;border-top:2px solid var(--glass);border-radius:0;padding:1rem 0 0;gap:.4rem}
+.card h3{font-size:1.4rem}
+.card h3 svg{display:none}
+.card .tag{background:none;padding:0;font-size:.72rem;letter-spacing:.16em}
+.card .meta{font-size:.88rem}
+.card p,.card li{font-size:.98rem;line-height:1.6}
+.card.has-img{border-top:0;padding-top:0}
+.cimg{margin:0 0 .45rem;aspect-ratio:3/2;border-radius:12px;overflow:hidden;background:var(--band)}
+.cimg img{width:100%;height:100%;object-fit:cover;display:block}
+.grid.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1050px){.grid.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* labels: white pill, only on place photos */
+.lbl{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.94);color:var(--ink);font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700;padding:.3rem .75rem;border-radius:999px;white-space:nowrap}
+.lbl.r{left:auto;right:12px}
+.u-photos .thumbs .lbl{left:6px;bottom:6px;font-size:.6rem;padding:.2rem .55rem}
+/* section banner (full-bleed photo with the title on it) */
+section.has-banner{padding-top:0}
+.banner{position:relative;min-height:clamp(380px,62vh,620px);display:flex;align-items:flex-end;overflow:hidden;margin-bottom:3.2rem;background:var(--ink)}
+.banner>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,30,36,0) 35%,rgba(10,30,36,.55) 62%,rgba(10,30,36,.88))}
+.banner .wrap{position:relative;z-index:1;width:100%;padding-block:0 2.6rem;color:#fff}
+.banner .eyebrow{color:#CDEFF0}
+.banner h2{font-size:clamp(2.4rem,6vw,3.8rem);color:#fff}
+.banner p{color:#E6F2F0;max-width:56ch;margin:.7rem 0 0;font-size:1.05rem}
+.banner .inset{position:absolute;z-index:2;top:2.2rem;right:max(5vw,24px);width:clamp(120px,14vw,190px);aspect-ratio:384/739;object-fit:cover;border:6px solid #fff;transform:rotate(3deg);box-shadow:0 6px 20px rgba(0,0,0,.3)}
+/* photo on top of a section */
+.topph{position:relative;margin:0 0 2.2rem;border-radius:18px;overflow:hidden;aspect-ratio:21/8;background:var(--band)}
+.topph img{width:100%;height:100%;object-fit:cover;display:block}
+/* detail photo rows */
+.prow-ph{display:grid;gap:12px;margin:0 0 2.4rem}
+.prow-ph.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.prow-ph.n2{grid-template-columns:repeat(2,minmax(0,1fr));margin:2.6rem 0 0}
+.prow-ph figure{margin:0;border-radius:14px;overflow:hidden;aspect-ratio:4/3}
+.prow-ph img{width:100%;height:100%;object-fit:cover;display:block}
+/* favorites */
+.favs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.4rem 3rem}
+.fav-h{display:inline-block;font-family:var(--f-display);font-style:italic;font-size:1.7rem;color:var(--ocean);border-bottom:2px solid var(--coral);padding-bottom:.2rem;margin-bottom:1.2rem}
+.fav-list{display:flex;flex-direction:column;gap:1.8rem}
+/* at a glance */
+.glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.g{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem}
+.g .k,.crow .k{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--ocean)}
+.g .v{margin-top:.3rem;font-size:.98rem;line-height:1.5}
+.lockrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.4rem;margin-top:1.4rem;align-items:stretch}
+.lockbox{border:1.5px solid var(--coral);background:#FFF6EF;border-radius:16px;padding:1.2rem 1.4rem}
+.lockbox h3{font-size:1.35rem;margin-bottom:.4rem}
+.lockbox ol{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:.35rem}
+.lockbox p{margin:0}
+.lockph{margin:0;border-radius:16px;overflow:hidden;min-height:200px}
+.lockph img{width:100%;height:100%;object-fit:cover;display:block}
+/* who to call */
+.contacts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.4rem;align-items:start}
+.contacts .topph{aspect-ratio:4/3;margin:0}
+.clist{border-top:1px solid var(--line);margin-bottom:1.4rem}
+.crow{display:grid;grid-template-columns:12rem 1fr;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--line);align-items:baseline}
+.crow b{display:block;font-size:1.05rem}
+.crow span{display:block;color:var(--muted);font-size:.95rem}
+/* check-out */
+.co{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.6rem;align-items:center}
+.co .topph{aspect-ratio:4/5;margin:0}
+.checks{list-style:none;margin:0;padding:0}
+.checks li{position:relative;padding:.7rem 0 .7rem 2.1rem;border-bottom:1px solid var(--line)}
+.checks li::before{content:"";position:absolute;left:0;top:.85rem;width:1.15rem;height:1.15rem;border:2px solid var(--coral);border-radius:5px}
+/* footer on the evening photo */
+footer{position:relative;overflow:hidden;background:var(--ink);padding-block:clamp(8rem,30vh,16rem) 5.5rem}
+footer .fbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+footer::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,30,36,.1),rgba(10,30,36,.62) 45%,rgba(10,30,36,.9));z-index:1}
+footer .wrap{position:relative;z-index:2}
+footer h2 em{font-style:italic;color:#F6B79A}
+footer .credits{font-size:.75rem;color:#9FBFC0;margin-top:2rem}
+:root[data-view="desktop"] .grid.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1050px){:root[data-view="desktop"] .grid.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+:root[data-view] section.has-banner{padding-top:0}
+.banner>img.inset{left:auto;bottom:auto;height:auto;inset:auto;top:2.2rem;right:max(5vw,24px)}
+:root[data-view="phone"] .banner>img.inset{top:1.2rem;right:18px}
+.lockbox{display:flex;flex-direction:column;justify-content:center}
+.lockph{min-height:180px}
+:root[data-view="desktop"] .grid.c5{grid-template-columns:repeat(5,minmax(0,1fr));gap:2rem 1.6rem}
+@media (max-width:1050px){:root[data-view="desktop"] .grid.c5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* responsive */
+@media (max-width:900px){.glance{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.favs,.lockrow,.contacts,.co{grid-template-columns:minmax(0,1fr)}.crow{grid-template-columns:8.5rem 1fr}.prow-ph.n3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.banner .inset{top:1.2rem;width:110px}.topph{aspect-ratio:3/2}.co .topph{aspect-ratio:3/2}}
+:root[data-view="phone"] section{padding-block:3rem}
+:root[data-view="phone"] section.has-banner{padding-top:0}
+:root[data-view="phone"] .favs,:root[data-view="phone"] .lockrow,:root[data-view="phone"] .contacts,:root[data-view="phone"] .co{grid-template-columns:minmax(0,1fr)}
+:root[data-view="phone"] .glance{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+:root[data-view="phone"] .g{padding:.8rem .85rem}
+:root[data-view="phone"] .crow{grid-template-columns:8.5rem 1fr}
+:root[data-view="phone"] .banner{min-height:440px;margin-bottom:2.4rem}
+:root[data-view="phone"] .banner .inset{top:1.2rem;width:104px;border-width:4px}
+:root[data-view="phone"] .topph,:root[data-view="phone"] .co .topph{aspect-ratio:3/2}
+:root[data-view="phone"] .grid{gap:2rem}
 </style>
 <div id="app"></div>
 <script type="application/json" id="gb-state">{"fields":{"pola1":"Newlyweds","pola2":"Stockholm","pola3":"Cancun","pola4":"Iceland","quiet":"10:00 PM – 8:00 AM","welcome_note":"We’re so glad you’re here! Make yourselves at home, and enjoy the courtyard. We’re local, so message us anytime if you need a hand or want to know our favorite places to eat and explore.","checkin":"4:00 PM","checkout":"10:00 AM","entry":"Keypad lock on each home’s private door","bung_sleeps":"10","loft_sleeps":"6","suite_sleeps":"4","bung_notes":"The Bungalow has its own washer and dryer. Bedroom 3 has bunk beds (two fulls and a twin), and there’s an air mattress for extra guests.","loft_notes":"The king bed is downstairs and a full bed is up the open staircase in the loft. The sofa pulls out into a bed. The kitchenette has an electric cooktop and a fridge with a freezer on top (no oven). The Loft shares a laundry room with the Suite.","suite_notes":"A queen bed plus a sofa that pulls out into a bed. The kitchenette has an electric cooktop and a fridge with a freezer on top (no oven). The Suite shares a laundry room with the Loft.","firepit":"It’s a wood-burning fire pit. Please bring your own firewood, and starter logs make lighting it easy. There’s a lighter in each home, and s’mores sticks are provided. Extra wood left by past guests is kept in the laundry room.","putting":"Putters and balls are provided. The white boxes along the border are tee boxes, so make up your own course.","games":"Gather at the outdoor dining table under the string lights, stretch out in a hammock, or settle in around the fire pit.","laundry":"The Bungalow has its own washer and dryer. The Loft and Suite share a laundry room.","host1_name":"Forrest","host2_name":"Marjorie","contact_pref":"Message us in the Airbnb app","police_ne":"Winter Park PD: (407) 644-1313","lockout":"Message us in the Airbnb app right away and we’ll get you sorted. The same goes for a power or water outage or A/C trouble. We’re local, so we can usually help quickly.","smoke_area":"none on the property","smoke_fee":"$500","pets":"Booking the whole property? Up to 2 dogs are welcome at $150 each. Booking one home? Pets are by approval only, so message us first.","host_names":"Forrest & Marjorie","trash_loc":"in the gravel parking lot, along the right-hand fence","parking":"Please park only in the gravel lot, never on the grass or on the street. Each spot has a sign with its home's name and color, so just look for yours. Booked the whole property? All 7 spots are yours. Tap a map to see it full size.","host_bio":"Hey, we’re Forrest and Marjorie! We’re Central Florida locals who love to travel, and our favorite trips have always been the ones where the place we stayed felt like part of the adventure.\n\nThat’s what we wanted this place to be: an easy home base after a full day out, with room to slow down by the fire pit or sink a few putts under the lights. We hope The Courtyard feels like your own little getaway, and we can’t wait to share our favorite local spots with you.","bio_bungalow":"Our 1920s craftsman bungalow is the heart of The Courtyard. Curl up by the classic brick fireplace, or ease into the morning in the bright front sunroom. The full kitchen has a gas range and plenty of counter space for family meals. With three bedrooms, there’s room for the whole crew, and the courtyard is just out back.","bio_suite":"Tucked behind the bungalow, The Suite is a quiet, private retreat with its own entrance. It has a kitchenette with an electric cooktop, mini-split A/C, and a walk-in glass shower. Perfect for couples or a work trip.","bio_loft":"Vaulted ceilings, an open staircase and a lofted sleeping area make The Loft our most playful space. It has its own private entrance off the courtyard and is a fun pick for a small family or a group of friends."},"hidden":{},"photos":{"hero":[{"u":"images/b007ab656125cae9403ad5eef39c8b44.jpg","c":"The Courtyard at Night"},{"u":"images/505c87eba7c2eba7f96fa31aec3fb7dd.jpg","c":"Bungalow Fireplace"},{"u":"images/7a32a70823fdec1591c9522606f31101.jpg","c":"Bungalow Dining"},{"u":"images/8da152885ac1d92dee798199c381a24b.jpg","c":"Bungalow Bedroom"},{"u":"images/48c2af15e8c65544ee3b57a3aaa19eba.jpg","c":"Loft King Bedroom"},{"u":"images/70b5e0bd7a2a7cf713ef6c9dc126068c.jpg","c":"Loft Living & Dining"},{"u":"images/9124ab34eeefa56e582908f297c11398.jpg","c":"Suite Bedroom & Living"},{"u":"images/4b7e9437e1a4066bdfcba06f02b827ee.jpg","c":"Suite Kitchenette"},{"u":"images/86ef8c716f3e8731efe06ca74c73e138.jpg","c":"Bungalow Front Porch"},{"u":"images/fc7054f354b09bc446d497ec68413433.jpg","c":"Bungalow Living Room"},{"u":"images/414c9a4b3d55a4412b3a260666b030f1.jpg","c":"Bungalow Kitchen"},{"u":"images/3d2c200f94b1105591fe78c9e6383c93.jpg","c":"Bungalow Bunk Room"},{"u":"images/872b95a36e0960fe93bbb35db0eae8cc.jpg","c":"Bungalow Bathroom"},{"u":"images/3cdfc0d9c6a91eeae0c0334afe9a1ed1.jpg","c":"The Suite & The Loft"},{"u":"images/a3e3edec66a57f5c6f1110ab75279321.jpg","c":"The Courtyard"},{"u":"images/4c3ec06a8e5b7a60779ce024bc2f8357.jpg","c":"Outdoor Dining at Night"},{"u":"images/1fb991d56d4973a195b2f966f38175e5.jpg","c":"Putting Green"},{"u":"images/b71e75af8b6def30020e24ab86ec0ba1.jpg","c":"Fire Pit"},{"u":"images/eda68046be7025e4869271da8ca96de2.jpg","c":"Putting Green at Night"},{"u":"images/a0d38b80b64a14ec0653d633def70d17.jpg","c":"The Courtyard Aerial"}],"bungalow":["images/fc7054f354b09bc446d497ec68413433.jpg","images/7a32a70823fdec1591c9522606f31101.jpg","images/414c9a4b3d55a4412b3a260666b030f1.jpg","images/a7846b98b31e0bc08d7a21ef17377021.jpg","images/3d2c200f94b1105591fe78c9e6383c93.jpg","images/bungalow-yard.jpg","images/bungalow-laundry.jpg"],"suite":["images/9124ab34eeefa56e582908f297c11398.jpg","images/4b7e9437e1a4066bdfcba06f02b827ee.jpg","images/0c08a8710466293e6ffa53238d7a34e5.jpg","images/6521903ae1b208b155fb1d490e600709.jpg","images/suite-pullout.jpg","images/suite-yard.jpg","images/shared-laundry.jpg"],"loft":["images/48c2af15e8c65544ee3b57a3aaa19eba.jpg","images/70b5e0bd7a2a7cf713ef6c9dc126068c.jpg","images/400e645be89c226a95388e8f01518a9b.jpg","images/4a62f55ddcb5857def8df9f42d4da183.jpg","images/loft-bathroom.jpg","images/loft-yard.jpg","images/shared-laundry.jpg"],"parking":[{"u":"images/c2944319d0e29f6a573a59d982a30b8b.jpg","c":"Whole Property"},{"u":"images/a222454996c6b78599f9de8f07cc17b2.jpg","c":"The Bungalow"},{"u":"images/5b7c8758d12e5015975ceb27e69d81cf.jpg","c":"The Loft"},{"u":"images/bdbb6e861a64b234bc0e3b06a8627410.jpg","c":"The Suite"}],"hosts":["images/eae6e565545b6728b9fa12752011531c.jpg","images/4da86b150e1ec6a8dfb38d4d3fe59140.jpg","images/1f85f1fd218f8806e06266d0d82edf13.jpg","images/78ec9ceeb6f713f5311dfda474578967.jpg"]}}</script>
@@ -282,7 +382,7 @@ var SECTIONS=[
  {id:'parking',nav:'Parking',custom:'parking'},
  {id:'hosts',nav:'Your Hosts',custom:'hosts'},
  {id:'homes',nav:'The Homes',custom:'homes'},
- {id:'courtyard',nav:'The Courtyard',eyebrow:'Shared outdoor space',title:'Out in the courtyard',sandy:true,
+ {id:'courtyard',banner:{img:'banner-courtyard.jpg',pos:'50% 55%'},pre:'trio',post:'duo',nav:'The Courtyard',eyebrow:'Shared outdoor space',title:'Out in the courtyard',sandy:true,
   intro:'The courtyard is shared by all three homes. It’s the best seat on the property for a morning coffee or a night around the fire. Please share it kindly and keep it down during quiet hours.',
   cards:[
    {k:'cy-fire',icon:'fire',title:'Fire pit',p:['{{firepit|How to light it and turn it off (gas valve, propane, or wood)|long}}'],ul:['Never leave the fire unattended','Once the fire is completely out and cool, put the cover back on']},
@@ -311,30 +411,30 @@ var SECTIONS=[
  {id:'eat',nav:'Eat & Drink',eyebrow:'Our favorite spots',title:'Where we eat & drink',
   intro:'These are the places we go ourselves: three of Forrest’s favorites and three of Marjorie’s. Weekend nights fill up fast, so book ahead when you can.',
   cards:[
-   {k:'e-hill',icon:'fork',title:'Hillstone',tag:'Forrest’s favorite · Dinner, lakeside',meta:'215 S Orlando Ave, Winter Park',p:['Our go-to dinner. Classic American food on the shore of Lake Killarney, with a dock and patio. Order the spinach-artichoke dip and the French dip.'],note:'No parties over 5.'},
-   {k:'e-dubs',icon:'flag',title:'The Tap Room at Dubsdread',tag:'Forrest’s favorite · Golf course classic',meta:'549 W Par St, Orlando (College Park)',p:['A clubhouse restaurant at one of Orlando’s oldest golf courses, open since the 1920s. Great burgers and a cold beer on the patio overlooking the course.'],note:'Perfect after a round, or instead of one.'},
-   {k:'e-shakers',icon:'sun',title:'Shakers American Cafe',tag:'Forrest’s favorite · Breakfast & lunch',meta:'1308 Edgewater Dr, Orlando (College Park)',p:['A College Park classic, with walls covered in salt and pepper shakers. Go for the pancakes or the eggs Benedict.'],note:'Go early on weekends.'},
-   {k:'e-superica',icon:'fork',title:'Superica',tag:'Marjorie’s favorite · Tex-Mex',meta:'415 S Orlando Ave, Suite 211, Winter Park',p:['Big, lively Tex-Mex with sizzling fajitas, queso and frozen margaritas. Great for a group dinner.'],note:'Reservations help on weekend nights.'},
-   {k:'e-briar',icon:'sun',title:'BriarPatch',tag:'Marjorie’s favorite · Breakfast & brunch',meta:'252 N Park Ave, Winter Park',p:['A Park Avenue institution for breakfast and brunch, famous for its towering cakes. Go early on weekends.']},
-   {k:'e-drips',icon:'shell',title:'Dr. Drips Coffee Lounge',tag:'Marjorie’s favorite · Coffee',meta:'1618 N Orange Ave, Orlando (Ivanhoe Village)',p:['Our go-to coffee shop, with a laid-back vintage feel. A coffee lounge by day and a kava bar at night.']}
+   {k:'e-hill',icon:'fork',title:'Hillstone',tag:'Dinner · Lakeside',fav:'f',meta:'215 S Orlando Ave, Winter Park',p:['Our go-to dinner. Classic American food on the shore of Lake Killarney, with a dock and patio. Order the spinach-artichoke dip and the French dip.'],note:'No parties over 5.'},
+   {k:'e-dubs',icon:'flag',title:'The Tap Room at Dubsdread',tag:'Golf course classic',fav:'f',meta:'549 W Par St, Orlando (College Park)',p:['A clubhouse restaurant at one of Orlando’s oldest golf courses, open since the 1920s. Great burgers and a cold beer on the patio overlooking the course.'],note:'Perfect after a round, or instead of one.'},
+   {k:'e-shakers',icon:'sun',title:'Shakers American Cafe',tag:'Breakfast & lunch · College Park',fav:'f',meta:'1308 Edgewater Dr, Orlando (College Park)',p:['A College Park classic, with walls covered in salt and pepper shakers. Go for the pancakes or the eggs Benedict.'],note:'Go early on weekends.'},
+   {k:'e-superica',icon:'fork',title:'Superica',tag:'Tex-Mex',fav:'m',meta:'415 S Orlando Ave, Suite 211, Winter Park',p:['Big, lively Tex-Mex with sizzling fajitas, queso and frozen margaritas. Great for a group dinner.'],note:'Reservations help on weekend nights.'},
+   {k:'e-briar',icon:'sun',title:'BriarPatch',tag:'Breakfast & brunch · Park Ave',fav:'m',meta:'252 N Park Ave, Winter Park',p:['A Park Avenue institution for breakfast and brunch, famous for its towering cakes. Go early on weekends.']},
+   {k:'e-drips',icon:'shell',title:'Dr. Drips Coffee Lounge',tag:'Coffee · Ivanhoe Village',fav:'m',meta:'1618 N Orange Ave, Orlando (Ivanhoe Village)',p:['Our go-to coffee shop, with a laid-back vintage feel. A coffee lounge by day and a kava bar at night.']}
   ]},
- {id:'winterpark',nav:'Winter Park',eyebrow:'Right around the corner',title:'Around Winter Park',sandy:true,
+ {id:'winterpark',banner:{img:'banner-winterpark.jpg',pos:'50% 60%',inset:'rec-peacock.jpg'},cols:4,nav:'Winter Park',eyebrow:'Right around the corner',title:'Around Winter Park',sandy:true,
   intro:'Winter Park is one of Central Florida’s prettiest small cities, with brick streets, chain-of-lakes views and moss-draped oaks. Most of these are within about 3 miles of The Courtyard.',
   cards:[
-   {k:'d-park',icon:'palm',title:'Park Avenue & Central Park',meta:'Downtown Winter Park',p:['Brick streets lined with boutiques, cafes and galleries, facing Central Park, a big shady lawn where the trains roll through. Our favorite way to spend an afternoon.']},
-   {k:'d-boat',icon:'wave',title:'Scenic Boat Tour',meta:'312 E Morse Blvd',p:['A relaxed hour on a pontoon boat through the chain of lakes and its narrow canals, past historic lakefront homes. A local favorite since 1938.']},
-   {k:'d-market',icon:'bag',title:'Winter Park Farmers’ Market',meta:'200 W New England Ave · Saturday mornings',p:['Local produce, flowers, baked goods and coffee in a historic train depot. Go early for the best selection.']},
+   {k:'d-boat',img:'rec-boat-tour.jpg',pos:'50% 70%',icon:'wave',title:'Scenic Boat Tour',meta:'312 E Morse Blvd',p:['A relaxed hour on a pontoon boat through the chain of lakes and its narrow canals, past historic lakefront homes. A local favorite since 1938.']},
+   {k:'d-park',img:'rec-winter-park-arch.jpg',pos:'50% 15%',icon:'palm',title:'Park Avenue & Central Park',meta:'Downtown Winter Park',p:['Brick streets lined with boutiques, cafes and galleries, facing Central Park, a big shady lawn where the trains roll through. Our favorite way to spend an afternoon.']},
+   {k:'d-market',img:'rec-farmers-market.jpg',pos:'50% 50%',icon:'bag',title:'Winter Park Farmers’ Market',meta:'200 W New England Ave · Saturday mornings',p:['Local produce, flowers, baked goods and coffee in a historic train depot. Go early for the best selection.']},
+   {k:'d-kraft',img:'rec-kraft.jpg',pos:'50% 60%',icon:'palm',title:'Kraft Azalea Garden',meta:'On Lake Maitland',p:['Giant cypress trees on the shore of Lake Maitland. One of our favorite sunset spots.']},
    {k:'d-hannibal',icon:'fork',title:'Hannibal Square',meta:'W New England Ave',p:['A few blocks west of Park Ave, packed with patios, wine bars and some of the best restaurants in town.']},
    {k:'d-morse',icon:'shell',title:'The Morse Museum',meta:'445 N Park Ave',p:['Home to the world’s largest collection of Louis Comfort Tiffany glass, including a full Tiffany chapel.']},
    {k:'d-polasek',icon:'shell',title:'Albin Polasek Museum & Gardens',meta:'633 Osceola Ave',p:['A sculptor’s lakeside home and gardens on Lake Osceola, filled with his work. Peaceful and beautiful.']},
-   {k:'d-kraft',icon:'palm',title:'Kraft Azalea Garden',meta:'On Lake Maitland',p:['Giant cypress trees on the shore of Lake Maitland. One of our favorite sunset spots.']},
    {k:'d-mead',icon:'palm',title:'Mead Botanical Garden',meta:'1300 S Denning Dr',p:['Boardwalks, shady trails, a creek and plenty of birds. An easy, peaceful walk.']},
    {k:'d-dinky',icon:'wave',title:'Dinky Dock Park',meta:'410 Ollie Ave · Lake Virginia',p:['A tiny lakefront park with a sandy beach and a swimming area. A fun spot to cool off.']},
    {k:'d-rollins',icon:'shell',title:'Rollins College',meta:'Lakeside campus off Park Ave',p:['A beautiful lakeside campus with Spanish-style architecture. Don’t miss the Cornell Fine Arts Museum.']},
    {k:'d-village',icon:'bag',title:'Winter Park Village',meta:'N Orlando Ave',p:['Open-air shopping, restaurants and a movie theater. Easy for a rainy afternoon.']},
    {k:'d-golf',icon:'flag',title:'Golf nearby',meta:'Winter Park 9 & Dubsdread',p:['Play the walkable, historic Winter Park 9-hole course near Park Ave, or a full 18 at Dubsdread in College Park, followed by lunch at the Tap Room.']}
   ]},
- {id:'events',nav:'Events',eyebrow:'Through the year',title:'Local events worth planning around',sandy:true,
+ {id:'events',top:{img:'rec-artfest.jpg',pos:'50% 0%',lbl:'Sidewalk Art Festival'},nav:'Events',eyebrow:'Through the year',title:'Local events worth planning around',sandy:true,
   intro:'Winter Park throws a great party. These happen every year, but dates shift a little, so check before you go.',
   cards:[
    {k:'ev-bach',icon:'shell',title:'Bach Festival',season:'February into early March',meta:'Knowles Memorial Chapel, Rollins College',p:['Weeks of choral concerts, recitals and chamber music on the Rollins campus, from one of the country’s longest-running Bach festivals.']},
@@ -347,17 +447,17 @@ var SECTIONS=[
  {id:'daytrips',nav:'Day Trips',eyebrow:'Worth the drive',title:'Theme parks, I-Drive & the beach',
   intro:'You’re right in the middle of it all. Distances are approximate. Traffic can be heavy, so leave early on weekends and holidays.',
   cards:[
-   {k:'t-beach',icon:'sun',title:'New Smyrna Beach',drive:'about 55 miles',meta:'Our closest beach',p:['Our beachy vibe comes from here. Wide, drivable sand, a laid-back surf-town main street on Flagler Ave and great seafood. Pack the cooler and make a day of it.'],note:'Flagler Ave is the heart of the beach town, with food, shops and beach access.'},
+   {k:'t-disney',img:'rec-disney.jpg',pos:'50% 40%',icon:'ride',title:'Walt Disney World',drive:'about 26 miles',meta:'Magic Kingdom, EPCOT, Hollywood Studios, Animal Kingdom & Disney Springs',p:['Plan ahead for park reservations and parking. Disney Springs is free to visit for shopping and dinner.']},
+   {k:'t-universal',img:'rec-universal.jpg',pos:'50% 50%',icon:'ride',title:'Universal Orlando & Epic Universe',drive:'about 13 miles',meta:'Universal Studios, Islands of Adventure, Epic Universe, Volcano Bay',p:['Big rides and blockbuster worlds. The closest of the major parks to Winter Park.']},
+   {k:'t-seaworld',img:'rec-seaworld.jpg',pos:'50% 50%',icon:'wave',title:'SeaWorld Orlando',drive:'about 17 miles',meta:'Off I-Drive',p:['Coasters, marine life shows and the Aquatica water park next door.']},
+   {k:'t-downtown',img:'rec-lake-eola.jpg',pos:'50% 50%',icon:'palm',title:'Downtown Orlando & Lake Eola',drive:'about 5 miles',meta:'Downtown Orlando',p:['Walk around Lake Eola, rent a swan boat, and catch a show or Orlando City soccer game. Leu Gardens is on the way.']},
+   {k:'t-springs',img:'rec-wekiwa.jpg',pos:'50% 50%',icon:'wave',title:'Wekiwa Springs State Park',drive:'about 15 miles',meta:'Apopka',p:['A crystal-clear spring that stays 72° all year, with swimming, kayak rentals and shady trails. Arrive early on weekends, it fills up.']},
+   {k:'t-beach',img:'rec-new-smyrna.jpg',pos:'50% 50%',icon:'sun',title:'New Smyrna Beach',drive:'about 55 miles',meta:'Our closest beach',p:['Our beachy vibe comes from here. Wide, drivable sand, a laid-back surf-town main street on Flagler Ave and great seafood. Pack the cooler and make a day of it.'],note:'Flagler Ave is the heart of the beach town, with food, shops and beach access.'},
    {k:'t-idrive',icon:'ride',title:'International Drive',drive:'about 15 miles',meta:'I-Drive, Orlando',p:['Orlando’s entertainment strip: The Wheel at ICON Park, mini golf, arcades, outlet shopping and dozens of restaurants. Fun on a rainy day or a night out.']},
-   {k:'t-universal',icon:'ride',title:'Universal Orlando & Epic Universe',drive:'about 13 miles',meta:'Universal Studios, Islands of Adventure, Epic Universe, Volcano Bay',p:['Big rides and blockbuster worlds. The closest of the major parks to Winter Park.']},
-   {k:'t-disney',icon:'ride',title:'Walt Disney World',drive:'about 26 miles',meta:'Magic Kingdom, EPCOT, Hollywood Studios, Animal Kingdom & Disney Springs',p:['Plan ahead for park reservations and parking. Disney Springs is free to visit for shopping and dinner.']},
-   {k:'t-seaworld',icon:'wave',title:'SeaWorld Orlando',drive:'about 17 miles',meta:'Off I-Drive',p:['Coasters, marine life shows and the Aquatica water park next door.']},
-   {k:'t-downtown',icon:'palm',title:'Downtown Orlando & Lake Eola',drive:'about 5 miles',meta:'Downtown Orlando',p:['Walk around Lake Eola, rent a swan boat, and catch a show or Orlando City soccer game. Leu Gardens is on the way.']},
-   {k:'t-springs',icon:'wave',title:'Wekiwa Springs State Park',drive:'about 15 miles',meta:'Apopka',p:['A crystal-clear spring that stays 72° all year, with swimming, kayak rentals and shady trails. Arrive early on weekends, it fills up.']},
    {k:'t-ksc',icon:'flag',title:'Kennedy Space Center & Cocoa Beach',drive:'about 55 miles',meta:'Merritt Island · Space Coast',p:['See the Space Shuttle Atlantis and real rockets. Check the launch schedule, you might catch one. Then cool off at Cocoa Beach, about half an hour south, with its pier and Ron Jon Surf Shop.']},
    {k:'t-airport',icon:'car',title:'Airports',drive:'about 14 and 20 miles',meta:'Orlando International (MCO) · Orlando Sanford (SFB)',p:['Orlando International (MCO) is about 14 miles away and Orlando Sanford (SFB) about 20 miles.']}
   ]},
- {id:'shop',nav:'Groceries',eyebrow:'Stock up',title:'Groceries & essentials',sandy:true,
+ {id:'shop',cols:5,nav:'Groceries',eyebrow:'Stock up',title:'Groceries & essentials',sandy:true,
   intro:'Everything you need is close by.',
   cards:[
    {k:'s-publix',icon:'bag',title:'Publix',meta:'440 N Orlando Ave, Winter Park (Winter Park Village)',p:['Florida’s grocery store. Grab a Pub Sub from the deli for a beach day.']},
@@ -366,7 +466,7 @@ var SECTIONS=[
    {k:'s-liquor',icon:'fork',title:'Wine & spirits',meta:'ABC Fine Wine & Spirits, 401 N Orlando Ave, Winter Park',p:['Wine, beer and spirits, right across from Winter Park Village.']},
    {k:'s-pharm',icon:'phone',title:'Pharmacy',meta:'CVS, 839 N Orlando Ave, Winter Park',p:['Check the CVS app for current pharmacy hours.']}
   ]},
- {id:'checkout',nav:'Check-Out',eyebrow:'Before you go',title:'Check-out',
+ {id:'checkout',top:{img:'top-checkout.jpg',pos:'50% 60%'},nav:'Check-Out',eyebrow:'Before you go',title:'Check-out',
   intro:'Check-out is by {{checkout|10:00 AM}}. Our cleaners take care of the rest, so there are just a few quick things before you go.',
   cards:[
    {k:'co-inside',icon:'key',title:'Inside',ul:['Leave the beds as they are (and the air mattress or pull-out), we’ll take care of them','Pile used towels on the bathroom floor','Put dishes in the sink or dishwasher','Toss trash in the kitchen bins']},
@@ -384,7 +484,8 @@ function mapBtn(k){var q=MAPQ[k];return q?'<a class="mapbtn" href="https://www.g
 function card(c){
   var hid=F().hidden[c.k];
   if(hid && !editing) return '';
-  var h='<article class="card'+(hid?' is-hidden':'')+'">';
+  var h='<article class="card'+(hid?' is-hidden':'')+(c.img?' has-img':'')+'">';
+  if(c.img) h+='<figure class="cimg"><img src="images/'+c.img+'" alt="'+esc(c.title)+'" loading="lazy" style="object-position:'+(c.pos||'50% 50%')+'"></figure>';
   if(c.tag) h+='<span class="tag">'+t(c.tag)+'</span>';
   h+='<h3>'+(IC[c.icon]||'')+'<span>'+t(c.title)+'</span></h3>';
   if(c.drive) h+='<span class="drive">'+esc(c.drive)+'</span>';
@@ -403,7 +504,7 @@ function card(c){
 function unitBlock(u,i){
   ph=F().photos[u.id], h='<div class="unit'+(i%2?' flip':'')+(HOME===u.id?' mine':'')+'" id="unit-'+u.id+'"><div class="u-photos">';
   h+='<div class="main">'+(ph[0]?'<img src="'+esc(url(ph[0]))+'" alt="'+esc(u.name)+'" loading="lazy">'+rmBtn(u.id,0):'')+'</div>';
-  if(ph.length>1){h+='<div class="thumbs">';ph.slice(1,7).forEach(function(p,j){h+='<div><img src="'+esc(url(p))+'" alt="'+esc(u.name)+' photo" loading="lazy">'+rmBtn(u.id,j+1)+'</div>'});h+='</div>'}
+  if(ph.length>1){h+='<div class="thumbs">';ph.slice(1,7).forEach(function(p,j){var su=url(p),lb=/yard/.test(su)?'Private yard':/shared-laundry/.test(su)?'Shared laundry':/laundry/.test(su)?'Laundry':'';h+='<div><img src="'+esc(su)+'" alt="'+esc(u.name+(lb?' '+lb.toLowerCase():' photo'))+'" loading="lazy">'+(lb?'<span class="lbl">'+lb+'</span>':'')+rmBtn(u.id,j+1)+'</div>'});h+='</div>'}
   h+=addBtn(u.id,ph.length?'Add photo (first one is the cover)':'Add photo');
   h+='</div><div class="u-body">'+(HOME===u.id?'<span class="yours">You’re staying here</span>':'')+'<span class="tag">'+esc(u.tag)+'</span><h3>'+esc(u.name)+'</h3><div class="bio">'+field(u.bio,'A short bio for this home',true)+'</div><div class="kvbox"><dl class="kv">';
   u.kv.forEach(function(r){h+='<dt>'+t(r[0])+'</dt><dd>'+t(r[1])+'</dd>'});
@@ -512,6 +613,45 @@ function arriveBlock(){
   if(m) h+='<a class="map" href="'+esc(url(m))+'" target="_blank" rel="noopener"><img src="'+esc(url(m))+'" alt="'+esc(H.label)+' parking map"><span>Your parking map. Tap to open it full size.</span></a>';
   return h+'</div></div></section>';
 }
+
+function bannerHtml(s){var b=s.banner;return '<div class="banner"><img src="images/'+b.img+'" alt="" style="object-position:'+(b.pos||'50% 50%')+'">'+(b.inset?'<img class="inset" src="images/'+b.inset+'" alt="Winter Park welcome sign">':'')+'<div class="wrap"><div class="eyebrow">'+s.eyebrow+'</div><h2>'+t(s.title)+'</h2><p>'+t(s.intro)+'</p></div></div>'}
+function topPhoto(o){return '<figure class="topph"><img src="images/'+o.img+'" alt="'+esc(o.lbl||'')+'" loading="lazy" style="object-position:'+(o.pos||'50% 50%')+'">'+(o.lbl?'<span class="lbl">'+esc(o.lbl)+'</span>':'')+(o.lbl2?'<span class="lbl r">'+esc(o.lbl2)+'</span>':'')+'</figure>'}
+var ROWS={trio:[['cy-putters.jpg','Putters on the green'],['cy-golf-balls.jpg','Golf balls'],['cy-smores.jpg','S’mores sticks']],duo:[['cy-fire-pit.jpg','The fire pit'],['cy-dining.jpg','Outdoor dining under the string lights']]};
+function photoRow(k){var r=ROWS[k];return '<div class="prow-ph n'+r.length+'">'+r.map(function(x){return '<figure><img src="images/'+x[0]+'" alt="'+esc(x[1])+'" loading="lazy"></figure>'}).join('')+'</div>'}
+function favsHtml(s){
+  var col=function(f,ttl){return '<div><div class="fav-h">'+ttl+'</div><div class="fav-list">'+s.cards.filter(function(c){return c.fav===f}).map(card).join('')+'</div></div>'};
+  return '<div class="favs">'+col('f','Forrest’s favorites')+col('m','Marjorie’s favorites')+'</div>';
+}
+function glanceBlock(s){
+  var f=F().fields, G=[
+   ['Check-in','Anytime after '+esc(f.checkin||'4:00 PM')+'. We can’t wait to have you!'],
+   ['Check-out','By '+esc(f.checkout||'10:00 AM')+'. Enjoy a slow morning before you go.'],
+   ['Door code','It arrives in your Airbnb messages 2 days before check-in. For your safety, we never post it here.'],
+   ['Wi-Fi','Your network and password are in your arrival message, and on the Wi-Fi card in your home.'],
+   ['Quiet hours',esc(f.quiet||'10:00 PM – 8:00 AM')+'. Thanks for helping everyone rest easy.'],
+   ['Pets','Furry friends are welcome by approval. Please keep them leashed in the courtyard.'],
+   ['Need anything?','Message us in the Airbnb app, day or night. We’re local and happy to help!'],
+   ['Emergency','Call 911 first, then message us so we can help however we can.']];
+  var h='<section id="welcome"><div class="wrap"><div class="sec-head"><div class="eyebrow">Good to know</div><h2>At a glance</h2><p>'+t(s.intro)+'</p></div><div class="glance">';
+  G.forEach(function(g){h+='<div class="g"><div class="k">'+g[0]+'</div><div class="v">'+g[1]+'</div></div>'});
+  h+='</div><div class="lockrow"><div class="lockbox"><h3>Using your door lock</h3><ol><li>Enter your code, then press the <b>checkmark</b>.</li><li><b>Wait for the chime</b> before you turn the handle. Turning it too early can jam the lock.</li><li>To lock up, <b>press and hold the checkmark</b>.</li></ol></div><figure class="lockph"><img src="images/top-patio.jpg" alt="The patio and fire pit" loading="lazy"></figure></div>';
+  return h+'</div></section>';
+}
+function contactsBlock(s){
+  var f=F().fields, R=[['Your hosts','Forrest &amp; Marjorie','Message us in the Airbnb app, day or night.'],['Emergency','Dial 911','Then message us so we can help.'],
+   ['Police (non-emergency)','Winter Park Police',esc(f.police_ne||'(407) 644-1313')],['Hospital','AdventHealth Winter Park','200 N Lakemont Ave, Winter Park'],['Urgent care','AdventHealth Centra Care','2540 Lee Rd, Winter Park']];
+  var h='<section id="contacts"><div class="wrap"><div class="sec-head"><div class="eyebrow">'+s.eyebrow+'</div><h2>'+t(s.title)+'</h2><p>'+t(s.intro)+'</p></div><div class="contacts"><div><div class="clist">';
+  R.forEach(function(r){h+='<div class="crow"><div class="k">'+r[0]+'</div><div><b>'+r[1]+'</b><span>'+r[2]+'</span></div></div>'});
+  h+='</div><div class="lockbox"><h3>Locked out or need help?</h3><p>'+t('{{lockout|What to do|long}}')+'</p></div></div>';
+  h+=topPhoto({img:'top-loft-suite.jpg',lbl:'The Suite',lbl2:'The Loft',pos:'50% 50%'});
+  return h+'</div></div></section>';
+}
+function checkoutBlock(s){
+  var L=['Leave the beds as they are (and the air mattress or pull-out)','Pile used towels on the bathroom floor','Dishes in the sink or dishwasher, trash in the kitchen bins','Fire pit completely out, with the cover back on','Thermostat set to 78','Lights off and doors locked','One last look for chargers and personal items','Sign out of your streaming apps on the Fire TV'];
+  var h='<section id="checkout"><div class="wrap"><div class="co">'+topPhoto(s.top)+'<div><div class="sec-head"><div class="eyebrow">'+s.eyebrow+'</div><h2>'+t(s.title)+'</h2><p>'+t(s.intro)+'</p></div><ul class="checks">';
+  L.forEach(function(x){h+='<li>'+esc(x)+'</li>'});
+  return h+'</ul></div></div></div></section>';
+}
 function render(){
   ALL={};
   var h=heroBlock()+arriveBlock();
@@ -523,15 +663,18 @@ function render(){
     if(s.custom==='homes'){h+=homesBlock();return}
     if(s.custom==='parking'){h+=parkingBlock();return}
     if(s.custom==='howto'){h+=howtoBlock();return}
-    h+='<section id="'+s.id+'"'+(s.sandy?' class="sandy"':'')+'><div class="wrap"><div class="sec-head"><div class="eyebrow">'+s.eyebrow+'</div><h2>'+t(s.title)+'</h2><p>'+t(s.intro)+'</p></div><div class="grid">';
-    s.cards.forEach(function(c){h+=card(c)});
-    h+='</div>';
-    if(s.id==='welcome') h+='<div class="callout">Door codes are never printed in this book. Yours arrives in your Airbnb messages 2 days before check-in.</div>';
-    h+='</div></section>';
+    if(s.id==='welcome'&&!editing){h+=glanceBlock(s);return}
+    if(s.id==='contacts'&&!editing){h+=contactsBlock(s);return}
+    if(s.id==='checkout'&&!editing){h+=checkoutBlock(s);return}
+    var head='<div class="sec-head"><div class="eyebrow">'+s.eyebrow+'</div><h2>'+t(s.title)+'</h2><p>'+t(s.intro)+'</p></div>';
+    h+='<section id="'+s.id+'" class="'+(s.sandy?'sandy':'')+(s.banner?' has-banner':'')+'">'+(s.banner?bannerHtml(s):'')+'<div class="wrap">'+(s.top?topPhoto(s.top):'')+(s.banner?'':head)+(s.pre?photoRow(s.pre):'');
+    if(s.id==='eat'&&!editing){h+=favsHtml(s)}
+    else{h+='<div class="grid'+(s.cols?' c'+s.cols:'')+'">';s.cards.forEach(function(c){h+=card(c)});h+='</div>'}
+    h+=(s.post?photoRow(s.post):'')+'</div></section>';
   });
-  h+='<footer><div class="wrap"><h2>Thanks for staying with us</h2>'+
+  h+='<footer><img class="fbg" src="images/footer-front.jpg" alt=""><div class="wrap"><h2>Thanks for <em>staying with us</em></h2>'+
    '<p>We hope The Courtyard felt like home. If you enjoyed your stay, a 5-star review means the world to a small local team like ours. If anything could have been better, please tell us directly so we can make it right.</p>'+
-   '<div class="hand">Come back soon. The courtyard will be waiting.</div></div></footer>';
+   '<div class="hand">Come back soon. The courtyard will be waiting.</div><p class="credits">Photo credits: Lake Eola by BORE2190 (CC BY-SA 4.0), Wekiwa Springs by Bart Everson (CC BY 2.0), New Smyrna Beach by Watsonmedia (CC BY-SA 4.0), via Wikimedia Commons.</p></div></footer>';
   h+='<input type="file" id="gb-file" accept="image/*" multiple hidden>';
   var total=Object.keys(ALL).length, done=Object.keys(ALL).filter(function(k){return (F().fields[k]||'').trim()}).length;
   if(canWrite){
